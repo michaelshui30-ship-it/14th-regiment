@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Rhode Island to the Tortugas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Serif+Display:wght@300;400;600;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE  quiet, cinematic exhibit about real men; matches Jerry's reference portfolio site
+   IDEA   a dark gallery: near-black walls, heavy serif titles, gold captions, one big map as the hero picture
+   PICTURE full-bleed night map: gold trunk R.I. to Louisiana, red leg to Fort Jefferson, grey home branches
+   COLOUR #050505 ground, #f5f5f5 text, gold #c9a558 accent, prison red #c8553d
+   TYPE   Noto Serif Display 900 for titles and quotes, Manrope for text and labels
+   LAYOUT hero map with title block over its empty north-west; then quote, timeline, soldiers; pages for events and men */
+:root{color-scheme:dark;--bg:#050505;--ink:#f5f5f5;--mut:rgba(255,255,255,.55);--dim:rgba(255,255,255,.35);--rule:rgba(255,255,255,.12);--sea:#0a0e13;--land:#15171a;--lstroke:#2b2e33;--oland:#0f1113;--blue:#c9a558;--gold:#c9a558;--brick:#c8553d;--home:#7b7f85;--guess:#c9a558;--panel:#0e0f11;--ease-out:cubic-bezier(0.23,1,0.32,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.serif,h1,h2,h3{font-family:"Noto Serif Display",Georgia,serif}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+h1{font-weight:900;font-size:clamp(40px,6vw,84px)}
+h2{font-weight:900;font-size:clamp(36px,5vw,72px)}
+h3{font-weight:700;font-size:24px;letter-spacing:.01em}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+.eyebrow::before{content:"";width:48px;height:1px;background:var(--gold)}
+.deck{font-size:18px;color:var(--mut);max-width:58ch;margin:18px 0 0}
+nav{position:sticky;top:0;z-index:5;background:rgba(5,5,5,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:28px;align-items:center;min-height:64px;flex-wrap:wrap}
+nav b{font:700 18px "Noto Serif Display",serif;margin-right:auto;letter-spacing:.02em}
+nav b small{display:block;font:500 10px Manrope,sans-serif;letter-spacing:.3em;color:var(--mut);text-transform:uppercase}
+nav a{font-size:14px;letter-spacing:.12em;text-decoration:none;color:var(--mut);padding:12px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;border:1px solid rgba(255,255,255,.35)}
+.btn.w{background:#fff;color:#050505;border-color:#fff}
+.btn:hover{border-color:#fff}
+.hero{position:relative;background:var(--sea);border-bottom:1px solid var(--rule)}
+.mapbox{position:relative}
+.mapbox svg{display:block;width:100%;height:auto;max-height:92vh}
+.hero-t{position:absolute;top:clamp(24px,6vw,80px);left:max(4vw,16px);max-width:min(560px,46%);z-index:2}
+.hero-t .gold{display:block;font:800 clamp(18px,1.8vw,24px)/1.2 Manrope,sans-serif;color:var(--gold);margin-top:10px;letter-spacing:-.01em}
+.hero-t .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(5,5,5,.94) 0%,rgba(5,5,5,.7) 36%,transparent 58%);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 78%);mask-image:linear-gradient(180deg,#000 55%,transparent 78%);pointer-events:none;z-index:1}
+.hero-t h1{font-size:clamp(36px,4.2vw,60px)}.hero-t .deck{font-size:16px}
+.legend{position:absolute;right:max(4vw,16px);bottom:22px;z-index:2;background:rgba(5,5,5,.8);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;width:min(300px,40%);font-size:13px;line-height:1.45}
+.legend p{margin:0 0 8px;letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--gold)}
+.key{display:flex;gap:10px;align-items:center;margin:6px 0;color:var(--mut)}
+.key i{flex:none;width:34px;height:0;border-top:2px solid var(--gold)}
+.key i.b{border-color:var(--brick)}.key i.h{border-top:2px solid var(--home)}.key i.a{border-top:2px dashed var(--brick)}.key i.p{border-top:2px dotted var(--brick)}
+.states{color:var(--dim);margin-top:10px;font-size:12px}
+svg text{font-family:Manrope,sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round;fill:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:34px 0;border-bottom:1px solid var(--rule)}
+.fig1 b{display:block;font:900 clamp(34px,4vw,54px)/1 "Noto Serif Display",serif}
+.fig1 span{font-size:13px;color:var(--mut);letter-spacing:.04em}
+.quote{padding:clamp(56px,8vw,120px) 0;text-align:left}
+.quote q,.quote .qph{display:block;font:600 clamp(28px,3.6vw,48px)/1.3 "Noto Serif Display",serif;letter-spacing:.02em;max-width:24ch;quotes:"\201C" "\201D"}
+.quote .who{margin-top:22px;font-size:14px;color:var(--mut);letter-spacing:.08em}
+.qph{color:var(--dim)!important;border:1px dashed var(--rule);border-radius:12px;padding:18px 22px;font-size:clamp(22px,2.4vw,30px)!important}
+.small{font-size:12px;color:var(--dim);margin-top:10px;letter-spacing:.04em}
+.band{padding:clamp(48px,7vw,100px) 0}
+.sec-h{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:36px}
+.sec-h p{margin:0;color:var(--mut);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+input,select{font:16px Manrope,sans-serif;min-height:48px;padding:8px 18px;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--ink);border-radius:999px}
+select option{background:#111;color:#f5f5f5}
+input{flex:1 1 280px}
+input::placeholder{color:var(--dim)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{display:block;text-decoration:none;padding:20px 22px 22px;border:1px solid var(--rule);border-radius:14px;background:var(--panel);transition:border-color .2s}
+.card b{display:block;font:700 22px/1.15 "Noto Serif Display",serif}
+.card:hover,.card:focus-visible{border-color:var(--gold)}
+.card .m{font-size:13px;color:var(--gold);margin-top:8px;letter-spacing:.04em}
+.card .c{font-size:15px;color:var(--mut);margin-top:10px;line-height:1.5}
+.badge{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap;letter-spacing:.04em}
+.b-rec{color:var(--mut)}.b-guess{color:var(--gold)}.b-todo{color:var(--dim);border-style:dashed}.b-prob{color:var(--gold)}.b-poss{color:var(--gold);border-style:dashed}
+.acard{padding:20px 22px 18px;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}
+.acard b{display:block;font:700 22px/1.15 "Noto Serif Display",serif}
+.acard .m{font-size:13px;color:var(--gold);margin-top:6px;letter-spacing:.04em}
+.acard ul{list-style:none;padding:0;margin:12px 0 0}
+.acard li{padding:7px 0;border-top:1px solid var(--rule);font-size:14px;line-height:1.45;color:var(--mut)}
+.acard li a{color:var(--ink);font-weight:700;text-decoration:none}
+.acard li a:hover,.acard li a:focus-visible{color:var(--gold)}
+.empty{padding:20px 0;color:var(--mut)}
+footer{border-top:1px solid var(--rule);padding:32px 0 56px;font-size:13px;color:var(--dim)}
+#person{display:none}
+body.p #person{display:block}
+.ph{padding:40px 0 26px}
+.back{font-size:13px;letter-spacing:.12em;text-decoration:none;color:var(--mut);display:inline-block;padding:10px 0;margin-bottom:10px}
+.pmeta{font-size:14px;color:var(--gold);margin-top:14px;letter-spacing:.08em}
+.pquote{margin:0 0 36px}
+.pquote q,.pquote .qph{display:block;font:600 clamp(24px,2.8vw,36px)/1.35 "Noto Serif Display",serif;max-width:32ch}
+.pquote .who{margin-top:12px;font-size:13px;color:var(--mut)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start;padding-bottom:64px}
+.pmap{background:var(--sea);border:1px solid var(--rule);border-radius:14px;overflow:hidden;position:sticky;top:84px}
+.pmap svg{display:block;width:100%;height:auto}
+.tabs{display:flex;gap:6px;margin-bottom:22px}
+.tabs button{font:500 14px Manrope,sans-serif;letter-spacing:.06em;min-height:44px;padding:0 20px;border:1px solid var(--rule);border-radius:999px;background:none;color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:#050505;border-color:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 10px 11px 0;border-bottom:1px solid var(--rule)}
+th{width:38%;font-weight:500;color:var(--mut)}
+blockquote{margin:0 0 26px;padding:0 0 0 20px;border-left:2px solid var(--gold);font:600 22px/1.4 "Noto Serif Display",serif}
+blockquote cite{display:block;font:400 13px Manrope,sans-serif;color:var(--mut);font-style:normal;margin-top:10px}
+.todo{border:1px dashed var(--rule);border-radius:12px;padding:18px;color:var(--mut);font-size:15px;margin-bottom:18px}
+ol.j{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.j li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+ol.j li::before{content:counter(s);font:800 12px/28px Manrope,sans-serif;width:28px;height:28px;text-align:center;border-radius:50%;border:1px solid var(--gold);color:var(--gold)}
+ol.j li.fj::before{background:var(--brick);border-color:var(--brick);color:#fff}
+.jd{font-weight:700;font-size:14px}
+.jp{font-size:13px;color:var(--gold)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.pn a{font-size:14px;text-decoration:none;min-height:44px;display:flex;align-items:center;color:var(--mut)}
+.pn a:hover{color:var(--ink)}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.vt{position:relative;max-width:1000px;margin:0 auto}
+.vt::before{content:"";position:absolute;left:calc(38% + 7px);top:0;bottom:0;width:1px;background:var(--gold)}
+.vy{display:grid;grid-template-columns:38% 17px minmax(0,1fr);margin:34px 0 14px}
+.vy b{grid-column:2/4;padding-left:30px;font:900 44px/1 "Noto Serif Display",serif}
+.vr{display:grid;grid-template-columns:38% 17px minmax(0,1fr);align-items:start;margin:0 0 14px}
+.vr .mk{width:15px;height:15px;margin:4px 1px 0;border-radius:50%;background:var(--bg);border:1px solid var(--gold);position:relative;z-index:1}
+.vr.e .mk{background:var(--gold)}
+.vr.h .mk{width:9px;height:9px;margin:7px 4px 0;border-color:var(--dim)}
+.vr .lt{text-align:right;padding-right:24px;font-size:14px;line-height:1.45;color:var(--mut)}
+.vr .lt .dt{display:block;font-size:12px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.ecard{display:block;margin-left:24px;text-decoration:none;border:1px solid var(--rule);border-radius:14px;padding:14px 18px 16px;background:var(--panel);transition:border-color .2s}
+.ecard:hover,.ecard:focus-visible{border-color:var(--gold)}
+.ecard b{display:block;font:700 22px/1.2 "Noto Serif Display",serif;margin-top:4px}
+.ecard span{display:block;font-size:14px;color:var(--mut)}
+.ecard .go{font-size:13px;margin-top:8px}
+.tabs{flex-wrap:wrap}
+.tabs a{display:inline-flex;align-items:center;font:500 14px Manrope,sans-serif;min-height:44px;padding:0 20px;border:1px solid var(--rule);border-radius:999px;color:var(--mut);text-decoration:none}
+.tabs a[aria-selected=true]{background:#fff;color:#050505;border-color:#fff}
+.vt-key{display:flex;gap:26px;justify-content:center;font-size:13px;color:var(--mut);margin-bottom:6px}
+.vt-key i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:-1px}
+.vt-key i.g{background:var(--bg);border:1px solid var(--dim)}
+.view{display:none}
+body.p #home,body.e #home,body.v #home{display:none}
+body.e #events{display:block}body.v #event{display:block}
+.elist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding-bottom:64px}
+.elist .ecard{margin:0;padding:20px 22px 22px}
+.elist .ecard p{margin:10px 0 0;font-size:15px;color:var(--mut);line-height:1.55}
+.pg{font-size:13px;color:var(--gold)}
+.evgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;padding-bottom:64px}
+.evgrid p{margin:0 0 14px;font-size:18px;color:rgba(255,255,255,.8)}
+.facts{font-size:15px;margin:8px 0 18px;border-top:1px solid var(--rule)}
+.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.facts dt{color:var(--mut)}.facts dd{margin:0}
+.men{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;align-content:start}
+.man{display:block;text-decoration:none;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--panel)}
+.man b{font:700 19px "Noto Serif Display",serif}.man:hover,.man:focus-visible{border-color:var(--gold)}
+.man span{display:block;font-size:13px;line-height:1.45;color:var(--mut);margin-top:4px}
+@media(prefers-reduced-motion:no-preference){.draw{animation:dr 2.4s ease-out both}@keyframes dr{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}}
+/* motion: 1 page fades, 2 hero entrance, 3 press feedback, 4 timeline reveal */
+.btn,.card,.ecard,.man,.tabs button{transition:border-color .2s,transform 160ms ease-out}
+.btn:active,.card:active,.ecard:active,.man:active,.tabs button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:no-preference){
+ body.p #person,body.v #event,body.e #events,body:not(.p):not(.v):not(.e) #home{transition:opacity 250ms var(--ease-out),transform 250ms var(--ease-out)}
+ @starting-style{body.p #person,body.v #event,body.e #events,body:not(.p):not(.v):not(.e) #home{opacity:0;transform:translateY(8px)}}
+ .hero-t>*{animation:rise 600ms var(--ease-out) both}
+ .hero-t>:nth-child(2){animation-delay:60ms}.hero-t>:nth-child(3){animation-delay:120ms}.hero-t>:nth-child(4){animation-delay:180ms}.hero-t>:nth-child(5){animation-delay:240ms}
+ @keyframes rise{from{opacity:0;transform:translateY(12px)}}
+ .vr.rv{opacity:0;transform:translateY(8px);transition:opacity 400ms var(--ease-out),transform 400ms var(--ease-out)}
+ .vr.rv.in{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ body.p #person,body.v #event,body.e #events,body:not(.p):not(.v):not(.e) #home{transition:opacity 250ms ease}
+ @starting-style{body.p #person,body.v #event,body.e #events,body:not(.p):not(.v):not(.e) #home{opacity:0}}
+ .hero-t>*{animation:fadein 400ms ease both}
+ @keyframes fadein{from{opacity:0}}
+ .btn:active,.card:active,.ecard:active,.man:active,.tabs button:active{transform:none}
+}
+/* opening statement: plain black, all at once, scroll cue; the map and hero title wait until the reader scrolls to them */
+.open{position:relative;min-height:calc(100svh - 64px);display:grid;place-items:center;padding:64px 0 96px;text-align:center}
+.lede{font:300 clamp(21px,2.3vw,32px)/1.85 "Noto Serif Display",Georgia,serif;max-width:40ch;margin:0 auto;text-wrap:pretty}
+.lede.ph{color:var(--dim);border:1px dashed var(--rule);border-radius:14px;padding:28px 32px}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--mut);text-decoration:none;padding:8px}
+.cue span{font-size:18px;letter-spacing:0}
+@media(prefers-reduced-motion:no-preference){.lede{animation:fadein 900ms ease 200ms both}.cue{animation:fadein 600ms ease 1200ms both}.cue span{animation:bob 2s ease-in-out 1.8s infinite}@keyframes bob{50%{transform:translateY(5px)}}}
+@keyframes fadein{from{opacity:0}}
+html.held .hero-t>*,html.held #bigmap .draw{animation-play-state:paused}
+.open{background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 45%,var(--sea) 100%)}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(80px,14vh,160px);background:linear-gradient(180deg,var(--sea),rgba(10,14,19,0));z-index:1;pointer-events:none}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.open .lede{animation:fadein 900ms ease 200ms both,openout linear both;animation-timeline:auto,view();animation-range:normal,exit 0% exit 90%}.open .cue{animation:fadein 600ms ease 1200ms both,cueout linear both;animation-timeline:auto,view();animation-range:normal,exit 0% exit 40%}@keyframes cueout{to{opacity:0}}@keyframes openout{to{opacity:0;transform:translateY(-40px)}}}}
+/* scrolling opening: photo layers behind a sticky stage, lines surface and sink as each step passes */
+.open[hidden]{display:none}
+.scrolly{position:relative;background:#000}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.stage .bg{position:absolute;inset:-4%;background:center/cover no-repeat;opacity:0;transform:scale(1.12);transition:opacity 1.8s ease,transform 12s linear;filter:saturate(.7) brightness(.62)}
+.stage .bg.arch{filter:grayscale(1) sepia(.18) contrast(1.08) brightness(.55)}
+.stage .bg.on{opacity:1;transform:scale(1)}
+.veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15) 0%,rgba(0,0,0,.7) 100%);background-color:rgba(0,0,0,0);transition:background-color 1.4s ease}
+.stage[data-d="1"] .veil{background-color:rgba(0,0,0,.4)}
+.stage[data-d="2"] .veil{background-color:#000}
+.bgcap{position:absolute;left:max(4vw,16px);bottom:24px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+.steps{position:relative;margin-top:-100svh;z-index:1}
+.step{position:relative;min-height:100svh;display:grid;place-items:center;padding:14vh max(6vw,20px);text-align:center}
+.step p{margin:0;max-width:32ch;font:400 clamp(25px,3.2vw,46px)/1.35 "Noto Serif Display",Georgia,serif;text-shadow:0 2px 28px rgba(0,0,0,.7);text-wrap:balance}
+.step .ln{display:block}
+.step .ln+.ln{margin-top:.35em}
+.step .k{font:900 clamp(48px,8vw,120px)/1 "Noto Serif Display",Georgia,serif;letter-spacing:-.01em}
+.step .sm{font-size:.7em;color:rgba(255,255,255,.75)}
+html.sj .step .ln{opacity:0;transform:translateY(26px);filter:blur(8px);transition:opacity .5s ease,transform .6s ease,filter .5s ease}
+html.sj .step.on .ln{opacity:1;transform:none;filter:none;transition:opacity 1s var(--ease-out),transform 1.2s var(--ease-out),filter 1s ease;transition-delay:calc(var(--i)*380ms)}
+.voices{background:#000;padding:8vh 0 4vh}
+.vq{min-height:92svh;display:grid;place-items:center;padding:0 max(6vw,20px)}
+.vq figure{margin:0;max-width:30ch}
+.vq blockquote{border:0;padding:0;margin:0;font:600 clamp(28px,3.6vw,54px)/1.32 "Noto Serif Display",Georgia,serif}
+.vq.long figure{max-width:38ch}.vq.long blockquote{font-size:clamp(23px,2.6vw,38px)}
+.vq blockquote::before{content:"\201C";color:var(--gold)}.vq blockquote::after{content:"\201D";color:var(--gold)}
+.vq figcaption{margin-top:30px;font-size:14px;line-height:1.5;color:var(--mut);letter-spacing:.04em}
+.vq figcaption b{display:block;color:var(--ink);font-weight:700;letter-spacing:.08em}
+.vintro{min-height:60svh;display:grid;place-items:center;text-align:center}
+.vintro p{margin:0;font:300 clamp(22px,2.4vw,32px)/1.5 "Noto Serif Display",Georgia,serif;color:var(--mut);max-width:30ch}
+html.sj .vq .w{opacity:.1;transition:opacity .5s ease}
+html.sj .vq.on .w{opacity:1;transition:opacity .7s ease;transition-delay:calc(var(--i)*55ms)}
+html.sj .vq figcaption,html.sj .vintro p{opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s var(--ease-out)}
+html.sj .vq.on figcaption{opacity:1;transform:none;transition-delay:var(--cd,.8s)}
+html.sj .vintro.on p{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.stage .bg{transform:none!important;transition:opacity 1s ease}html.sj .step .ln{transform:none;filter:none}html.sj .vq .w{transition-delay:0s!important}}
+/* opening: every line the same size */
+.step .k,.step .sm{font:inherit;color:inherit;letter-spacing:inherit}
+/* quotes: full-bleed archival image fixed behind, quote scrolls up over it; Caslon quote, Franklin labels */
+.voices{padding:0}
+.vlist{position:relative;margin-top:-100svh;z-index:1;padding-bottom:10vh}
+.vstage .bg{filter:grayscale(1) contrast(1.05) brightness(.4)}
+.vstage .veil{background:linear-gradient(90deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.2) 100%)}
+.vq{min-height:120svh;place-items:center start;padding:0 max(8vw,20px)}
+.vq figure{max-width:22ch}.vq.long figure{max-width:30ch}
+.vq blockquote{font:700 clamp(30px,4vw,60px)/1.18 "Libre Caslon Text",Georgia,serif;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.vq.long blockquote{font-size:clamp(25px,2.9vw,42px);line-height:1.25}
+.vq blockquote::before{content:"\201C";color:var(--ink)}.vq blockquote::after{content:"\201D";color:var(--ink)}
+.vq figcaption{font:400 14px/1.55 "Libre Franklin",Arial,sans-serif;letter-spacing:0;border-top:1px solid rgba(255,255,255,.4);padding-top:14px;max-width:44ch}
+.vq figcaption b{font:800 12px/1.4 "Libre Franklin",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.vintro p{font:400 clamp(20px,2vw,26px)/1.5 "Libre Franklin",Arial,sans-serif}
+/* quotes run across the full width of the screen */
+.vq{min-height:110svh;place-items:center;padding:0 max(5vw,20px);text-align:center}
+.vq figure,.vq.long figure{max-width:min(1280px,90vw);margin:0 auto}
+.vq blockquote{font-size:clamp(32px,5.2vw,84px);line-height:1.12;text-wrap:balance}
+.vq.long blockquote{font-size:clamp(26px,3.4vw,54px);line-height:1.2}
+.vq figcaption{max-width:60ch;margin:34px auto 0}
+.vstage .veil{background:rgba(0,0,0,.35)}
+.vq[hidden]{display:none}
+/* history strip: scrolling down slides a row of image and text panels sideways */
+.hx{position:relative;background:#000}
+.hx-view{position:sticky;top:0;height:100svh;overflow:hidden}
+.hx-track{display:flex;height:100%;will-change:transform}
+.hx-p{flex:none;height:100%;width:40vw}
+.hx-p img{display:block;width:100%;height:100%;object-fit:cover}
+.hx-p.doc{background:#d8ceb8;display:grid;place-items:center}.hx-p.doc img{width:auto;height:88%;max-width:92%;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.hx-t{flex:none;height:100%;width:40vw;background:#7d8a98;display:grid;place-items:center;padding:0 3.5vw}
+.hx-t p{margin:0;max-width:30ch;font:700 clamp(18px,1.6vw,24px)/1.45 "Libre Franklin",Arial,sans-serif;color:#111;text-wrap:pretty}
+.hx-end{flex:none;width:6vw;height:100%;background:#000}
+@media(max-width:860px){.hx-p,.hx-t{width:86vw}}
+/* map shown alone: no title block, legend, labels or figures */
+.hero-t,.shade,.legend,.figs{display:none!important}
+/* last strip panel: the map, faint, fading up as it slides in */
+.hx-m{flex:none;position:relative;width:100vw;height:100%;background:var(--sea);display:grid;place-items:center;overflow:hidden}
+.hx-m svg{position:absolute;left:0;top:50%;width:100%;height:auto;transform:translateY(-50%) scale(calc(1.06 - var(--m,0)*.06));opacity:calc(var(--m,0)*.55)}
+.hx-m p{position:relative;margin:0;max-width:30ch;padding:0 6vw;text-align:center;font:700 clamp(20px,2vw,30px)/1.45 "Libre Franklin",Arial,sans-serif;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.8);opacity:var(--m,0);transform:translateY(calc((1 - var(--m,0))*24px))}
+/* antique wall-map style for the route map */
+#top{background:#e8dbb6;padding:clamp(12px,2.6vw,40px)}
+#top::before{display:none}
+#top .mapbox{border:3px double #6f84a0;outline:1px solid #6f84a0;outline-offset:6px;background:#cdbd8f}
+.mlegend{position:absolute;left:16px;bottom:16px;z-index:2;background:#f3e8cc;border:1.5px solid #2b2118;padding:14px 16px 12px;width:min(340px,42%);color:#2b2118;font:13px/1.4 "Libre Franklin",Arial,sans-serif}
+.mlegend h4{margin:0;font:700 22px/1.05 "Libre Caslon Text",Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
+.mlegend .yr{display:block;font:700 13px "Libre Caslon Text",Georgia,serif;margin:2px 0 10px}
+.mrow{display:flex;gap:10px;align-items:center;margin:5px 0}
+.mrow i{flex:none;width:34px;height:5px;border-radius:3px;box-shadow:0 0 0 1.2px rgba(43,33,24,.7)}
+.mrow s{flex:none;width:22px;height:12px;border:1px solid #b3322b}
+.mlegend hr{border:0;border-top:1px solid rgba(43,33,24,.35);margin:9px 0}
+@media(max-width:860px){.mlegend{position:static;width:auto;margin:12px 0 0}}
+.hx-m{background:#cdbd8f}
+.hx-m svg{opacity:calc(var(--m,0)*.9)}
+.hx-m p{color:#2b2118;text-shadow:0 0 14px #f3e8cc,0 0 4px #f3e8cc}
+.mlegend{left:auto;right:12px;bottom:12px;width:min(240px,30%);padding:9px 11px 8px;font-size:10.5px;line-height:1.3;border-width:1px}
+.mlegend h4{font-size:15px}.mlegend .yr{font-size:10.5px;margin:1px 0 6px}
+.mrow{gap:7px;margin:3px 0}.mrow i{width:22px;height:4px}.mrow s{width:16px;height:9px}.mlegend hr{margin:6px 0}
+@media(max-width:860px){.mlegend{width:auto}}
+/* horizontal timeline: scrolling down moves along the line; items surface as they arrive */
+.vt{max-width:none}.vt::before{display:none}
+.ht{position:relative}
+.ht-view{position:sticky;top:0;height:100svh;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw)}
+.ht-axis{position:absolute;left:0;right:0;top:55%;height:1px;background:rgba(201,165,88,.22)}
+.ht-axis i{position:absolute;left:0;top:-1px;height:3px;width:calc(var(--hp,0)*100%);background:var(--gold)}
+.ht-track{display:flex;height:100%;padding-left:12vw;will-change:transform}
+.hi,.hy{flex:none;position:relative;height:100%}
+.hi{width:330px}.hy{width:230px}
+.hc{position:absolute;left:0;width:290px}
+.hi.up .hc{bottom:calc(45% + 48px)}.hi.dn .hc{top:calc(55% + 48px);font-size:15px;line-height:1.5;color:var(--mut)}
+.hi.dn .dt{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.ht .ecard{margin:0}
+.hs{position:absolute;left:24px;width:1px;height:48px;background:var(--gold);transform-origin:bottom}
+.hi.up .hs{bottom:45%}.hi.dn .hs{top:55%;transform-origin:top;background:var(--dim)}
+.hd{position:absolute;left:17px;top:calc(55% - 7px);width:15px;height:15px;border-radius:50%;background:var(--gold);border:1px solid var(--gold);z-index:1}
+.hi.dn .hd{left:20px;top:calc(55% - 4px);width:9px;height:9px;background:var(--bg);border-color:var(--dim)}
+.hy b{position:absolute;left:0;bottom:calc(45% + 24px);font:900 clamp(64px,8vw,120px)/1 "Noto Serif Display",Georgia,serif;color:transparent;-webkit-text-stroke:1px var(--gold)}
+.hy::after{content:"";position:absolute;left:0;top:calc(55% - 10px);width:2px;height:21px;background:var(--gold)}
+.hi .hc,.hi .hs,.hi .hd,.hy b{transition:opacity .7s var(--ease-out),transform .8s var(--ease-out)}
+.hi:not(.in) .hd{opacity:0;transform:scale(0)}
+.hi:not(.in) .hs{transform:scaleY(0)}
+.hi.up:not(.in) .hc{opacity:0;transform:translateY(-22px)}.hi.dn:not(.in) .hc{opacity:0;transform:translateY(22px)}
+.hi.in .hs{transition-delay:.15s}.hi.in .hc{transition-delay:.35s}
+.hy:not(.in) b{opacity:0;transform:translateX(40px)}
+.hend{flex:none;width:20vw}
+@media(max-width:600px){.hi{width:280px}.hc{width:250px}.hy{width:170px}}
+.hx-m svg{top:0;left:0;width:100%;height:100%;transform:scale(calc(1.06 - var(--m,0)*.06));opacity:calc(.25 + var(--m,0)*.7)}
+/* timeline v3: event rail above, selected event below with map and one quote */
+.tl-rail{position:relative;display:flex;align-items:flex-start;gap:10px;margin:8px 0 34px}
+.tl-nav{flex:none;margin-top:128px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(5,5,5,.6);color:var(--ink);font:400 20px/1 Manrope,sans-serif;cursor:pointer}
+.tl-nav:hover{border-color:var(--gold);color:var(--gold)}
+.tl-scroll{flex:1;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}.tl-scroll::-webkit-scrollbar{display:none}
+.tl-track{position:relative;display:flex;align-items:flex-start;gap:22px;min-width:max-content;height:250px;padding:0 30px}
+.tl-track::before{content:"";position:absolute;left:0;right:0;top:148px;height:1px;background:rgba(201,165,88,.35)}
+.tl-y{flex:none;padding-top:50px;font:900 clamp(70px,7vw,104px)/1 "Noto Serif Display",Georgia,serif;color:rgba(201,165,88,.1);-webkit-text-stroke:1px rgba(201,165,88,.55)}
+.tl-c{position:relative;flex:none;width:210px;margin-top:22px;text-align:left;padding:12px 14px 13px;border:1px solid var(--rule);border-radius:8px;background:#121315;color:var(--ink);cursor:pointer;font:inherit;transition:background .35s,border-color .35s,box-shadow .35s,transform .35s var(--ease-out)}
+.tl-c span{display:block;font-size:11.5px;color:var(--mut)}
+.tl-c b{display:block;font:700 19px/1.2 "Noto Serif Display",Georgia,serif;margin:4px 0 6px}
+.tl-c em{font-style:normal;font-size:12px;color:var(--mut)}
+.tl-c::after{content:"";position:absolute;left:28px;top:100%;width:1px;height:calc(126px - 100%);background:rgba(201,165,88,.5)}
+.tl-c .tl-dot{position:absolute;left:23px;top:120px;width:11px;height:11px;border-radius:50%;background:var(--gold);transition:box-shadow .35s,transform .35s}
+.tl-c:hover{border-color:var(--gold)}
+.tl-c.on{background:linear-gradient(180deg,#e8c88c,#c9a558);color:#1a1408;border-color:#e8c88c;box-shadow:0 0 32px rgba(201,165,88,.45);transform:translateY(-3px)}
+.tl-c.on span,.tl-c.on em{color:rgba(26,20,8,.75)}
+.tl-c.on .tl-dot{transform:translateY(3px) scale(1.25);box-shadow:0 0 0 5px rgba(201,165,88,.25),0 0 18px var(--gold)}
+.tl-h{position:relative;flex:none;width:160px;padding-top:166px;font-size:12px;line-height:1.45;color:var(--dim)}
+.tl-h i{position:absolute;left:4px;top:144px;width:9px;height:9px;border-radius:50%;border:1px solid var(--dim);background:var(--bg)}
+.tl-h span{display:block;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;margin-bottom:3px}
+.tl-detail{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr) minmax(0,.8fr);gap:34px;align-items:start}
+.tl-detail>*{transition:opacity .55s var(--ease-out),transform .65s var(--ease-out)}
+.tl-detail>:nth-child(2){transition-delay:.08s}.tl-detail>:nth-child(3){transition-delay:.16s}
+.tl-detail:not(.in)>*{opacity:0;transform:translateY(16px);transition-duration:.01s;transition-delay:0s}
+.tl-ey{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:6px 0 12px}
+.tl-detail h3{font:900 clamp(34px,3.6vw,52px)/1.05 "Noto Serif Display",Georgia,serif;margin:0 0 18px}
+.tl-sum{font-size:17px;line-height:1.6;color:rgba(255,255,255,.82);margin:0}
+.tl-rule{width:70px;height:2px;background:var(--gold);margin:24px 0}
+.tl-btns{display:flex;flex-direction:column;gap:10px;max-width:270px}
+.tl-b{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:none;color:var(--ink);font:500 15px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.tl-b.p{background:linear-gradient(180deg,#e8c88c,#c9a558);color:#1a1408;border-color:#e8c88c}
+.tl-b:hover{border-color:var(--gold)}
+.tl-map{border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#cdbd8f;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.tl-map svg{display:block;width:100%;height:auto}
+.tl-map .rt{animation:rtin 1.2s var(--ease-out) both .3s}
+.tl-map .mk{transform-box:fill-box;transform-origin:center;animation:mkin .6s var(--ease-out) both}
+@keyframes rtin{from{opacity:0;stroke-dashoffset:60}}@keyframes mkin{from{opacity:0;transform:scale(0)}}
+.tl-q .lab{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:6px 0 16px}
+.tl-q blockquote{margin:0;padding:0 0 0 18px;border-left:3px solid var(--gold);font:italic 400 clamp(22px,2vw,28px)/1.35 "Libre Caslon Text",Georgia,serif;color:var(--ink)}
+@media(max-width:960px){.tl-detail{grid-template-columns:minmax(0,1fr)}.tl-btns{max-width:none}}
+@media(prefers-reduced-motion:reduce){.tl-detail>*{transition:opacity .3s}.tl-map .rt,.tl-map .mk{animation:none}}
+/* timeline v4: pinned while scrolling; each scroll step selects the next item, regiment or wider war */
+.tl-pin{position:relative}
+.tl-view{position:sticky;top:64px;height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.tl-track{height:236px}.tl-track::before{top:118px}
+.tl-nav{margin-top:98px}
+.tl-c{margin-top:14px}.tl-c::after{height:calc(104px - 100%)}.tl-c .tl-dot{top:98px}
+.tl-c.h{margin-top:142px;width:185px;background:#0d0e10;padding:9px 12px 10px}
+.tl-c.h span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.tl-c.h b{font:600 13.5px/1.35 Manrope,sans-serif;margin:3px 0 0;color:var(--mut)}
+.tl-c.h::after{top:auto;bottom:100%;height:20px;background:var(--dim)}
+.tl-c.h .tl-dot{top:-29px;left:24px;width:9px;height:9px;background:var(--bg);border:1px solid var(--dim)}
+.tl-c.h.on{background:#25262a;border-color:var(--mut);box-shadow:none;transform:none}
+.tl-c.h.on b,.tl-c.h.on span{color:var(--ink)}
+.tl-c.h.on .tl-dot{transform:scale(1.3);border-color:var(--ink);box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.tl-big{font:900 clamp(44px,5vw,78px)/1.05 "Noto Serif Display",Georgia,serif;color:transparent;-webkit-text-stroke:1px var(--gold);padding-top:8px}
+.tl-detail:not(.h) .tl-big,.tl-detail.h .tl-map,.tl-detail.h .tl-sum,.tl-detail.h .tl-b.p{display:none}
+.tl-detail.h .tl-q{visibility:hidden}
+.tl-detail.h h3{font-size:clamp(28px,2.8vw,40px)}
+.tl-prog{height:2px;background:var(--rule);margin:-22px 0 26px;position:relative}.tl-prog i{position:absolute;left:0;top:0;height:100%;background:var(--gold);width:var(--tp,0%);transition:width .4s var(--ease-out)}
+@media(max-width:960px){.tl-view{position:static;height:auto;display:block}}
+/* timeline v5: no arrows; cards and years sit wholly above or below the line */
+.tl-scroll{overflow-x:hidden;pointer-events:auto}
+.tl-track{height:250px}
+.tl-y{padding-top:0;margin-top:104px;translate:0 -100%;font-size:clamp(60px,5.6vw,84px);line-height:.9}
+.tl-c:not(.h){margin-top:104px;translate:0 -100%}
+.tl-c:not(.h)::after{top:100%;height:14px}
+.tl-c:not(.h) .tl-dot{top:calc(100% + 8.5px)}
+.tl-c:not(.h).on{transform:translateY(-4px)}.tl-c:not(.h).on .tl-dot{transform:translateY(4px) scale(1.25)}
+.tl-c.h{margin-top:140px}.tl-c.h::after{height:18px}.tl-c.h .tl-dot{top:-26.5px}
+/* timeline v6: more room above the line so tall cards are never cut off; panel compact enough to fit the screen */
+.tl-view{justify-content:flex-start;padding-top:clamp(8px,2vh,24px)}
+.tl-rail{margin:0 0 22px}
+.tl-track{height:290px;padding-top:0}.tl-track::before{top:156px}
+.tl-nav{margin-top:136px}
+.tl-y{margin-top:142px}
+.tl-c:not(.h){margin-top:142px;width:230px}
+.tl-c b{font-size:17px}
+.tl-c.h{margin-top:178px}
+.tl-prog{margin:-14px 0 18px}
+.tl-ey{margin:0 0 8px}
+.tl-detail{gap:28px}
+.tl-detail h3{font-size:clamp(28px,2.8vw,42px);margin:0 0 12px}
+.tl-sum{font-size:15.5px;line-height:1.55}
+.tl-rule{margin:16px 0}
+.tl-b{min-height:42px}
+.tl-map svg{max-height:34vh}
+.tl-q blockquote{font-size:clamp(19px,1.7vw,24px)}
+@media(max-height:760px){.tl-track{height:270px}.tl-sum{font-size:14.5px}.tl-detail h3{font-size:clamp(24px,2.4vw,34px)}.tl-btns{flex-direction:row}.tl-b{min-height:38px;padding:0 14px}}
+/* soldiers: archive bookshelf behind, glass cards, fades up out of the timeline */
+#soldiers{position:relative;padding-top:clamp(110px,14vw,200px)!important;padding-bottom:clamp(80px,10vw,140px);background:linear-gradient(180deg,#050505 0%,rgba(5,5,5,.55) 18%,rgba(5,5,5,.62) 82%,#050505 100%),url(img/books.jpg) center/cover fixed}
+#rostercount,#fpost{display:none!important}
+#soldiers .sec-h{margin-bottom:28px}
+#soldiers .tools{margin-bottom:28px}
+#soldiers input,#soldiers select{background:rgba(10,10,12,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:rgba(255,255,255,.28)}
+#soldiers .card{background:rgba(12,12,14,.68);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(255,255,255,.13);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#soldiers .card:hover,#soldiers .card:focus-visible{border-color:var(--gold);box-shadow:0 0 0 1px rgba(201,165,88,.4),0 14px 36px rgba(0,0,0,.5)}
+#soldiers .card b{font-size:21px}
+#soldiers .eyebrow,#soldiers h2,#soldiers .tools{transition:opacity .9s var(--ease-out),transform 1s var(--ease-out)}
+#soldiers:not(.in) .eyebrow,#soldiers:not(.in) h2,#soldiers:not(.in) .tools{opacity:0;transform:translateY(24px)}
+#soldiers h2{transition-delay:.1s}#soldiers .tools{transition-delay:.2s}
+#soldiers:not(.in) .card{opacity:0}
+#soldiers.in .card{animation:cardin .7s var(--ease-out) both;animation-delay:calc(.3s + var(--n,0)*40ms)}
+@keyframes cardin{from{opacity:0;transform:translateY(20px)}}
+@media(prefers-reduced-motion:reduce){#soldiers.in .card{animation:fadein .4s ease both}#soldiers .eyebrow,#soldiers h2,#soldiers .tools{transform:none!important}}
+/* soldier pages: same parchment map and type as the rest of the site, room for original record images */
+footer{display:none}
+#person .ph{padding:48px 0 22px}
+#person .pmeta{font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+#person .pquote q{font:700 clamp(24px,2.6vw,36px)/1.3 "Libre Caslon Text",Georgia,serif;max-width:40ch}
+#person .pquote .who{font:400 13px "Libre Franklin",Arial,sans-serif}
+.pmap{background:#cdbd8f;border:3px double #6f84a0;outline:1px solid #6f84a0;outline-offset:5px;border-radius:2px}
+#pmap text{stroke:#f3e8cc;fill:#2b2118;font-family:"Libre Franklin",Arial,sans-serif}
+#person table th{font-family:"Libre Franklin",Arial,sans-serif}
+.cmimgs{display:grid;gap:18px;margin:0 0 28px}
+.cmimg{margin:0}
+.cmimg img{display:block;width:100%;border-radius:4px;border:1px solid var(--rule);box-shadow:0 16px 44px rgba(0,0,0,.55)}
+.cmimg figcaption{font:13px/1.5 "Libre Franklin",Arial,sans-serif;color:var(--mut);margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}
+.cmslot{border:1px dashed rgba(201,165,88,.45);border-radius:6px;aspect-ratio:3/2;display:grid;place-content:center;text-align:center;padding:24px;color:var(--mut);font:14px/1.5 "Libre Franklin",Arial,sans-serif;margin:0 0 28px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 10px,transparent 10px 20px)}
+.cmslot span{display:block;color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:11px;margin-bottom:8px}
+.cmnone{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0;margin:0 0 28px;color:var(--mut);font:15px/1.5 "Libre Franklin",Arial,sans-serif}
+.cmnone span{display:block;color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:11px;margin-bottom:6px}
+/* timeline v7: a vertical ledger on the same parchment as the map; the red line draws down as you read, each entry surfaces in turn */
+#timeline{position:relative;background:#e8dbb6;color:#2b2118;padding:clamp(60px,8vw,120px) 0 clamp(150px,14vw,220px)!important}
+#timeline::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;background:linear-gradient(180deg,rgba(5,5,5,0),#050505);pointer-events:none}
+#timeline .eyebrow{justify-content:center;color:#a3201b;font-family:"Libre Franklin",Arial,sans-serif}#timeline .eyebrow::before{background:#a3201b}
+#timeline .sec-h{display:block;text-align:center;margin-bottom:10px}
+#timeline h2{font:700 clamp(40px,5vw,72px)/1.05 "Libre Caslon Text",Georgia,serif;color:#2b2118;letter-spacing:.01em}
+.vl{position:relative;max-width:1120px;margin:30px auto 0}
+.vl-line{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:rgba(43,33,24,.2)}
+.vl-line i{position:absolute;left:-1px;top:0;width:3px;height:calc(var(--vp,0)*100%);background:#a3201b}
+.vl-year{position:relative;text-align:center;margin:80px 0 46px}
+.vl-year b{position:relative;display:inline-block;background:#e8dbb6;padding:4px 26px;font:700 clamp(56px,7vw,104px)/1 "Libre Caslon Text",Georgia,serif;color:#2b2118;letter-spacing:.04em}
+.vl-year b::before,.vl-year b::after{content:"";position:absolute;top:50%;width:60px;height:1px;background:rgba(43,33,24,.45)}.vl-year b::before{right:100%}.vl-year b::after{left:100%}
+.vl-row{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:start;margin:0 0 64px}
+.vl-mk{justify-self:center;margin-top:10px;width:14px;height:14px;background:#a3201b;transform:rotate(45deg);position:relative;z-index:1;box-shadow:0 0 0 6px #e8dbb6}
+.vl-row.h .vl-mk{width:11px;height:11px;border-radius:50%;transform:none;background:#e8dbb6;border:1.5px solid #2b2118;margin-top:8px}
+.vl-note{text-align:right;font:italic 400 clamp(17px,1.5vw,21px)/1.5 "Noto Serif Display",Georgia,serif;color:rgba(43,33,24,.75)}
+.vl-note span,.vl-dt{display:block;font:700 11.5px/1.4 "Libre Franklin",Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#a3201b;font-style:normal;margin-bottom:8px}
+.vl-ev h3{font:700 clamp(28px,2.8vw,40px)/1.1 "Libre Caslon Text",Georgia,serif;margin:0 0 16px}
+.vl-ev h3 a{text-decoration:none;color:#2b2118}.vl-ev h3 a:hover{color:#a3201b}
+.vl-map{margin:0 0 16px;border:3px double #6f84a0;outline:1px solid #6f84a0;outline-offset:4px;background:#cdbd8f;max-width:430px}
+.vl-map svg{display:block;width:100%;height:auto}
+.vl-sum{margin:0 0 16px;font:400 clamp(16px,1.25vw,18px)/1.65 "Noto Serif Display",Georgia,serif;color:#2b2118;max-width:46ch}
+.vl-ev blockquote{margin:0 0 18px;padding:0 0 0 16px;border-left:2px solid #a3201b;font:italic 400 clamp(17px,1.4vw,20px)/1.45 "Libre Caslon Text",Georgia,serif;color:rgba(43,33,24,.9);max-width:44ch}
+.vl-go{font:700 12px "Libre Franklin",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a3201b;text-decoration:none;border-bottom:1px solid rgba(163,32,27,.4);padding-bottom:3px}
+.vl-go:hover{border-color:#a3201b}
+.vl-row>*,.vl-year b{transition:opacity 1s var(--ease-out),transform 1.1s var(--ease-out)}
+.vl-row:not(.in)>.vl-ev,.vl-row:not(.in)>.vl-note{opacity:0;transform:translateY(28px)}
+.vl-row:not(.in)>.vl-mk{opacity:0}
+.vl-row.in>.vl-ev,.vl-row.in>.vl-note{transition-delay:.15s}
+.vl-year:not(.in) b{opacity:0;transform:translateY(20px) scale(.96)}
+.vl-row:not(.in) .mk{opacity:0}.vl-row.in .vl-map .mk{animation:mkin .7s var(--ease-out) both .6s}
+@media(max-width:820px){.vl-line{left:14px}.vl-year{text-align:left;padding-left:30px}.vl-year b::before,.vl-year b::after{display:none}.vl-row{grid-template-columns:28px minmax(0,1fr)}.vl-row>div:empty{display:none}.vl-mk{grid-column:1;grid-row:1}.vl-ev,.vl-note{grid-column:2;grid-row:1}.vl-note{text-align:left}}
+@media(prefers-reduced-motion:reduce){.vl-row>*,.vl-year b{transform:none!important;transition:opacity .4s}}
+/* timeline v7b: black and gold, like the soldiers section; maps stay parchment in their frames */
+#timeline{background:radial-gradient(ellipse at 50% 30%,#14110b 0%,#070604 60%,#050505 100%);color:var(--ink);padding-top:clamp(140px,14vw,220px)!important}
+#timeline::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(120px,12vw,200px);background:linear-gradient(180deg,#e8dbb6 0%,rgba(20,17,11,0) 100%);pointer-events:none}
+#timeline .eyebrow{color:var(--gold)}#timeline .eyebrow::before{background:var(--gold)}
+#timeline h2{color:var(--ink)}
+.vl-line{background:rgba(201,165,88,.22)}
+.vl-line i{background:linear-gradient(180deg,#8a6f38,var(--gold));box-shadow:0 0 12px rgba(201,165,88,.35)}
+.vl-year b{background:#0b0a07;color:transparent;-webkit-text-stroke:1px var(--gold);background-clip:padding-box}
+.vl-year b::before,.vl-year b::after{background:rgba(201,165,88,.5)}
+.vl-mk{background:var(--gold);box-shadow:0 0 0 6px #0b0a07,0 0 14px rgba(201,165,88,.4)}
+.vl-row.h .vl-mk{background:#0b0a07;border-color:rgba(255,255,255,.45);box-shadow:0 0 0 6px #0b0a07}
+.vl-note{color:var(--mut)}
+.vl-note span,.vl-dt{color:var(--gold)}
+.vl-note span{color:rgba(201,165,88,.7)}
+.vl-ev h3 a{color:var(--ink)}.vl-ev h3 a:hover{color:var(--gold)}
+.vl-sum{color:rgba(255,255,255,.8)}
+.vl-ev blockquote{border-left-color:var(--gold);color:rgba(255,255,255,.88)}
+.vl-go{color:var(--gold);border-bottom-color:rgba(201,165,88,.45)}.vl-go:hover{border-color:var(--gold)}
+.vl-map{border-color:#8a7650;outline-color:rgba(201,165,88,.5);box-shadow:0 18px 44px rgba(0,0,0,.6);filter:sepia(.15) brightness(.92)}
+/* strip motion: each panel's text rises and brightens as it reaches the middle; photos ease out of a slow zoom */
+.hx-t p{opacity:calc(.12 + var(--v,1)*.88);transform:translateY(calc((1 - var(--v,1))*34px))}
+.hx-p{overflow:hidden}.hx-p img{transform:scale(calc(1.14 - var(--v,1)*.14))}
+.hx-p.doc img{transform:none}
+/* timeline reveal: each entry waits until it is well onto the screen, then slides in from its own side; its parts follow in order; scrolling back up hides it again */
+.vl-row>.vl-note,.vl-row>.vl-ev{transition:opacity 1s var(--ease-out),transform 1.1s var(--ease-out),filter 1s ease}
+.vl-row:not(.in)>.vl-note{opacity:0;transform:translateX(-70px);filter:blur(6px)}
+.vl-row:not(.in)>.vl-ev{opacity:1;transform:none;filter:none}
+.vl-ev>*{transition:opacity .8s var(--ease-out),transform .9s var(--ease-out),filter .8s ease}
+.vl-row:not(.in) .vl-ev>*{opacity:0;transform:translateX(70px);filter:blur(6px)}
+.vl-row.in .vl-ev>:nth-child(1){transition-delay:.1s}.vl-row.in .vl-ev>:nth-child(2){transition-delay:.25s}.vl-row.in .vl-ev>:nth-child(3){transition-delay:.45s}.vl-row.in .vl-ev>:nth-child(4){transition-delay:.65s}.vl-row.in .vl-ev>:nth-child(5){transition-delay:.85s}.vl-row.in .vl-ev>:nth-child(6){transition-delay:1s}
+.vl-mk{transition:opacity .5s ease,transform .6s var(--ease-out)}
+.vl-row:not(.in)>.vl-mk{opacity:0;transform:rotate(45deg) scale(0)}
+.vl-row.h:not(.in)>.vl-mk{transform:scale(0)}
+.vl-row.in>.vl-mk{opacity:1}
+.vl-year b{transition:opacity 1.2s var(--ease-out),transform 1.2s var(--ease-out),letter-spacing 1.4s var(--ease-out)}
+.vl-year:not(.in) b{opacity:0;transform:translateY(24px);letter-spacing:.3em}
+@media(max-width:820px){.vl-row:not(.in)>.vl-note,.vl-row:not(.in) .vl-ev>*{transform:translateX(40px)}}
+@media(prefers-reduced-motion:reduce){.vl-row:not(.in)>.vl-note,.vl-row:not(.in) .vl-ev>*{transform:none;filter:none}.vl-row.in .vl-ev>*{transition-delay:0s!important}}
+/* narrated map: the map stays pinned while four captions scroll past; each caption draws its own leg of arrows */
+#top{padding-bottom:0}
+#top .mapbox{position:sticky;top:76px;z-index:1}
+#top .mapbox svg{max-height:calc(100svh - 112px)}
+.msteps{position:relative;z-index:3;margin-top:-55vh;pointer-events:none}
+.mstep{height:95vh;display:flex;align-items:flex-start;padding:12vh 0 0 clamp(20px,4vw,64px)}
+.mstep:last-child{height:85vh}
+.mcard{max-width:370px;background:rgba(243,232,204,.95);border:1px solid #2b2118;outline:1px solid rgba(43,33,24,.45);outline-offset:4px;padding:18px 22px 20px;color:#2b2118;box-shadow:0 14px 36px rgba(0,0,0,.35);opacity:0;transform:translateY(24px);filter:blur(4px);transition:opacity .8s var(--ease-out),transform .9s var(--ease-out),filter .8s ease}
+.mstep.on .mcard{opacity:1;transform:none;filter:none}
+.mcard .n{display:block;font:700 11px "Libre Franklin",Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#a3201b;margin-bottom:8px}
+.mcard p{margin:0;font:400 clamp(16px,1.35vw,19px)/1.55 "Libre Caslon Text",Georgia,serif}
+.mcard i.sw{display:inline-block;width:26px;height:4px;border-radius:2px;vertical-align:middle;margin-right:8px;box-shadow:0 0 0 1px rgba(43,33,24,.7)}
+.mlegend{transition:opacity .8s ease,transform .8s var(--ease-out)}
+#top:not(.done) .mlegend{opacity:0;transform:translateY(12px);pointer-events:none}
+#bigmap .lay{transition:opacity .45s ease}
+#bigmap .lay:not(.on){opacity:0}
+#bigmap .ah,#bigmap .lb{opacity:0;transition:opacity .6s ease}
+#bigmap .lay.on .ah,#bigmap .lay.on .lb{opacity:1}
+@media(max-width:860px){.msteps{margin-top:-40vh}.mstep{padding:6vh 16px 0}.mcard{max-width:none}}
+@media(prefers-reduced-motion:reduce){.mcard{transform:none;filter:none}}
+/* film grain: fixed noise layer over everything, jittered in steps like film; still for reduced motion */
+.grain{position:fixed;inset:-160px;z-index:60;pointer-events:none;opacity:.09;background-size:256px 256px;will-change:transform;contain:strict}
+@media(prefers-reduced-motion:no-preference){.grain{animation:grain 2s steps(1) infinite}@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-40px,-80px)}20%{transform:translate(-120px,40px)}30%{transform:translate(56px,-140px)}40%{transform:translate(140px,140px)}50%{transform:translate(-140px,80px)}60%{transform:translate(120px,40px)}70%{transform:translate(0,120px)}80%{transform:translate(150px,150px)}90%{transform:translate(-80px,80px)}}}
+@media(max-width:600px){nav b{flex-basis:100%;margin:10px 0 0}nav .wrap{gap:4px 20px}}
+@media(max-width:860px){.sec-h,.pgrid,.evgrid{grid-template-columns:minmax(0,1fr)}.pmap{position:static}.hero-t{position:static;max-width:none;padding:32px max(4vw,16px)}.shade{display:none}.legend{position:static;width:auto;margin:0 max(4vw,16px) 16px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.vt::before{left:7px}.vy,.vr{grid-template-columns:17px minmax(0,1fr)}.vy b{grid-column:1/3}.vr .lt{grid-column:2;grid-row:1;text-align:left;padding:0 0 0 24px}.vr.h>div:last-child{display:none}.vr.e>div:first-child{display:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<script>{const src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E";
+const g=document.querySelector(".grain"),im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=256;c.getContext("2d").drawImage(im,0,0);try{g.style.backgroundImage=`url(${c.toDataURL()})`}catch(e){g.style.backgroundImage=`url("${src}")`}};im.src=src}</script>
+<nav><div class="wrap"><b>14th Rhode Island<small>Heavy Artillery (Colored)</small></b><a href="#top">Map</a><a href="#timeline">Timeline</a><a href="#soldiers">Soldiers</a></div></nav>
+
+<main id="home">
+  <section class="scrolly" id="opening" aria-label="Introduction">
+    <div class="stage" data-d="0">
+      <div class="bg on" style="background-image:url(img/aerial.jpg)"></div>
+      <div class="bg arch" style="background-image:url(img/moat.jpg)"></div>
+      <div class="bg arch" style="background-image:url(img/construction.jpg)"></div>
+      <div class="veil"></div>
+      <div class="bgcap" aria-hidden="true">Fort Jefferson, Dry Tortugas, today</div>
+    </div>
+    <div class="steps">
+      <div class="step" data-b="0" data-cap="Fort Jefferson, Dry Tortugas, today"><p><span class="ln k" style="--i:0">Spring, 1864.</span><span class="ln" style="--i:1">Off the coast of Key West, Florida.</span></p><a class="cue" href="#voices">Scroll<span aria-hidden="true">↓</span></a></div>
+      <div class="step" data-b="1" data-cap="Fort Jefferson, nineteenth century"><p><span class="ln" style="--i:0">An African American soldier, born in New York,</span><span class="ln" style="--i:1">enlisted in the 14th Rhode Island Heavy Artillery (Colored),</span><span class="ln" style="--i:2">is on a ship to Fort Jefferson,</span><span class="ln sm" style="--i:3">a military prison during the Civil War.</span></p></div>
+      <div class="step" data-b="2" data-d="1" data-cap="Inside Fort Jefferson, nineteenth century"><p><span class="ln sm" style="--i:0">His name is George E. Wilson.</span><span class="ln" style="--i:1">His offense was refusing to answer roll call.</span></p></div>
+      <div class="step" data-b="2" data-d="1" data-cap="Inside Fort Jefferson, nineteenth century"><p><span class="ln" style="--i:0">Contrary to the story of courage and sacrifice</span><span class="ln" style="--i:1">to preserve the Union,</span></p></div>
+      <div class="step" data-b="-1" data-d="2" data-cap=""><p><span class="ln" style="--i:0">Wilson and other comrades in the 14th Rhode Island who ended up in Fort Jefferson</span><span class="ln" style="--i:1">tell stories about the darker and often unspoken side</span><span class="ln" style="--i:2">of Black soldiers during the Civil War.</span></p></div>
+    </div>
+  </section>
+  <section class="voices" id="voices" aria-label="In their words">
+    <div class="stage vstage" data-d="0" aria-hidden="true">
+      <div class="bg" style="background-image:url(img/soldiers.jpg)"></div>
+      <div class="bg" style="background-image:url(img/pension.jpg)"></div>
+      <div class="bg" style="background-image:url(img/battle.jpg)"></div>
+      <div class="bg" style="background-image:url(img/picket.jpg)"></div>
+      <div class="bg" style="background-image:url(img/courtmartial.jpg)"></div>
+      <div class="veil"></div>
+    </div>
+    <div class="vlist">
+    
+    <div class="vq" data-b="0"><figure><blockquote>I am not a United States Soldier. My enlistment was false.</blockquote><figcaption><b>Sgt. John A. Jenkins</b>Opening his defense at his court-martial after the roll-call refusal, 1864</figcaption></figure></div>
+    <div class="vq long" data-b="1" hidden><figure><blockquote>the impression seemed to be that we were going to be mustered into a contraband Regiment at 7. Dollars a month, while we had been promised 13. Dollars when we enlisted in Rhode Island.</blockquote><figcaption><b>Cpl. John B. Lane</b>Statement at his court-martial, 8 April 1864 (LL-1830, PDF pp. 79–80)</figcaption></figure></div>
+    <div class="vq" data-b="2"><figure><blockquote>we did not come down here to be shot down like dogs for nothing by union men or officers.</blockquote><figcaption><b>Pvt. William H. Smith</b>To Secretary of War Stanton, from Fort Jefferson, 12 April 1865 (LL-1891, PDF p. 12)</figcaption></figure></div>
+    <div class="vq long" data-b="3" hidden><figure><blockquote>it had been raining all that day and I caught a severe cold with pains all over my body and sat down on the parapet to rest, and unintentionaly fell asleep</blockquote><figcaption><b>Pvt. Peter P. Hasbrook</b>Statement at his court-martial for sleeping on post, 1864 (LL-1891, PDF p. 6)</figcaption></figure></div>
+    <div class="vq long" data-b="4"><figure><blockquote>God damn you Major Shaw, if I am to be Court Marshaled, I will be Court Marshaled for something; and you had better send me to Tortugas; for if I get out of this, I will have revenge.</blockquote><figcaption><b>Pvt. John L. Jackson</b>Under guard at Fort Butler, Donaldsonville, Louisiana, 1 August 1865, four months after Appomattox (MM-3115)</figcaption></figure></div>
+    </div>
+  </section>
+  <script>{const R=document.documentElement;if("IntersectionObserver" in window){R.classList.add("sj");
+    document.querySelectorAll(".vq blockquote").forEach(q=>{const ws=q.textContent.split(/\s+/);q.innerHTML=ws.map((w,i)=>`<span class="w" style="--i:${i}">${w.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</span>`).join(" ");q.closest(".vq").style.setProperty("--cd",Math.min(ws.length*55+300,2600)+"ms")});
+    const vbgs=[...document.querySelectorAll(".vstage .bg")],stage=document.querySelector(".stage"),bgs=[...stage.querySelectorAll(".bg")],cap=stage.querySelector(".bgcap");
+    const io=new IntersectionObserver(es=>es.forEach(x=>{const s=x.target;s.classList.toggle("on",x.isIntersecting);
+      if(x.isIntersecting&&s.classList.contains("step")){const b=+s.dataset.b;bgs.forEach((g,i)=>g.classList.toggle("on",i===b));stage.dataset.d=s.dataset.d||"0";cap.textContent=s.dataset.cap||""}
+      else if(x.isIntersecting&&s.dataset.b!=null){const b=+s.dataset.b;vbgs.forEach((g,i)=>g.classList.toggle("on",i===b))}}),{rootMargin:"-38% 0px -38% 0px"});
+    document.querySelectorAll(".step,.vq,.vintro").forEach(s=>io.observe(s))}}</script>
+  <section class="open" id="opening-old" hidden><div class="wrap">
+    <p class="lede">In the spring of 1864, a ship appeared on the horizon off Key West, Florida—today a tourist destination, then the last stop before Fort Jefferson, a federal military prison during the Civil War. On board was George E. Wilson. Born in Buffalo, New York, he had enlisted in the Fourteenth Regiment Rhode Island Heavy Artillery (Colored). A military court had sentenced him to a year at Fort Jefferson without pay. His offense was refusing to answer roll call. The regiment’s story is often told as one of courage and sacrifice to preserve the Union. But for Wilson and the forty-four other men from his regiment who ended up in Fort Jefferson, the story was much more complicated.</p>
+    <a class="cue" href="#top">Scroll<span aria-hidden="true">↓</span></a>
+  </div></section>
+  <script>{const r=document.documentElement;if("IntersectionObserver" in window)r.classList.add("held")}</script>
+  <section class="hx" id="history" aria-label="A brief history of the regiment">
+    <div class="hx-view"><div class="hx-track">
+      <div class="hx-p"><img src="img/lincoln.jpg" alt="Seated portrait of Abraham Lincoln"></div>
+      <div class="hx-t"><p>In the early years of the Civil War, President Lincoln did not allow the formation of Black regiments, fearing that doing so would alienate Union supporters in the border slave states.</p></div>
+      <div class="hx-p"><img src="img/artillery.jpg" alt="Union heavy artillerymen at their guns in a fort"></div>
+      <div class="hx-t"><p>In June 1863, Rhode Island Governor James Smith received permission from the War Department to form a “colored” heavy artillery company.</p></div>
+      <div class="hx-m"><svg id="minimap" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg><p>Recruiters for the regiment traveled beyond Rhode Island to New York, New Jersey, Connecticut, and as far as Canada West, promising Black recruits the same pay and bounties as white soldiers.</p></div>
+    </div></div>
+  </section>
+  <script>{const sec=document.getElementById("history"),tr=sec.querySelector(".hx-track");let dist=0;
+    const panels=[...tr.children];
+    const size=()=>{const w=panels.reduce((a,c)=>a+c.offsetWidth,0),vw=document.documentElement.clientWidth||innerWidth;dist=Math.max(0,w-vw);sec.style.height=(dist+innerHeight)+"px";move()};
+    const glow=()=>{const vw=document.documentElement.clientWidth||innerWidth;panels.forEach(c=>{const r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-vw/2);c.style.setProperty("--v",Math.max(0,1-d/(vw*.55)).toFixed(3))})};
+    if("ResizeObserver" in window)new ResizeObserver(()=>size()).observe(document.documentElement);
+    let lastW=-1;
+    const move=()=>{const pw=panels.length?panels[0].offsetWidth:0;if(!dist&&pw&&pw!==lastW){lastW=pw;size();return}const r=sec.getBoundingClientRect(),p=dist?Math.min(1,Math.max(0,-r.top/dist)):0;tr.style.transform=`translate3d(${-p*dist}px,0,0)`;glow();const last=tr.lastElementChild,lw=last?last.offsetWidth:innerWidth,start=Math.max(0,1-lw/Math.max(dist,1));sec.style.setProperty("--m",Math.min(1,Math.max(0,(p-start)/Math.max(1-start,.001))).toFixed(3))};
+    addEventListener("scroll",move,{passive:true});addEventListener("resize",size);addEventListener("load",size);size()}</script>
+  <section class="hero" id="top">
+    <div class="mapbox">
+      <svg id="bigmap" role="img" aria-label="Map of routes from home states to Rhode Island, Louisiana and Texas, and Fort Jefferson"></svg>
+      <div class="shade"></div>
+      <div class="mlegend"><h4>The Regiment’s Route</h4><span class="yr">1863 – 1866</span>
+        <div class="mrow"><i style="background:#fff"></i>From each man’s home state to Rhode Island, where he enlisted</div>
+        <div class="mrow"><i style="background:#f2c230"></i>From Rhode Island by sea to Louisiana and Texas</div>
+        <div class="mrow"><i style="background:#a3201b"></i>Court-martialed and sent to Fort Jefferson, Dry Tortugas</div>
+        <div class="mrow"><i style="background:#2f5d8a"></i>Where men settled after release (confirmed records only)</div>
+        <hr>
+        <div class="mrow"><s style="background:#c3aebb"></s>Free states</div>
+        <div class="mrow"><s style="background:#b9a466"></s>Slave states that stayed in the Union</div>
+        <div class="mrow"><s style="background:#eba35a"></s>States that seceded</div>
+        <div class="mrow"><s style="background:#efc3b6"></s>Territories</div>
+      </div>
+      <div class="hero-t">
+        <p class="eyebrow">1863 – 1866</p>
+        <h1>From the smallest state to a prison in the sea</h1>
+        <span class="gold">The 14th Rhode Island Heavy Artillery (Colored)</span>
+        <p class="deck">Black men from across the North enlisted in Rhode Island, served in Louisiana and Texas, and were court-martialed and sent to Fort Jefferson in the Dry Tortugas. For some, the war ended long after Appomattox.</p>
+        <div class="row"><a class="btn w" href="#soldiers">Meet the soldiers →</a><a class="btn" href="#timeline">Read the timeline</a></div>
+      </div>
+      <div class="legend">
+        <p>The shared journey</p>
+        <div class="key"><i class="h"></i>Home to Rhode Island</div>
+        <div class="key"><i></i>Rhode Island to Louisiana and Texas</div>
+        <div class="key"><i class="b"></i>Sent to Fort Jefferson</div>
+        <div class="key"><i class="a"></i>Settled after release (confirmed or probable)</div>
+        <div class="key"><i class="p"></i>Settled after release (possible match)</div>
+        <div class="states" id="states"></div>
+        <div class="states" id="poststates"></div>
+      </div>
+    </div>
+    <div class="msteps" aria-label="The regiment's journey">
+      <div class="mstep" data-l="1"><div class="mcard"><span class="n">1863 · Enlistment</span><p><i class="sw" style="background:#fff"></i>Recruiters traveled far beyond Rhode Island. Black men from across the country, and as far as Canada, came to Providence to enlist and train.</p></div></div>
+      <div class="mstep" data-l="2"><div class="mcard"><span class="n">1863–1864 · Deployment</span><p><i class="sw" style="background:#f2c230"></i>After training, the regiment shipped out by sea to New Orleans, and from there to posts in Louisiana and on the Texas coast.</p></div></div>
+      <div class="mstep" data-l="3"><div class="mcard"><span class="n">1864–1865 · Courts-martial</span><p><i class="sw" style="background:#a3201b"></i>There, men were court-martialed for refusing to answer roll call, “mutinous conduct,” sleeping on post, desertion and other charges, and sent to Fort Jefferson in the Dry Tortugas.</p></div></div>
+      <div class="mstep" data-l="4"><div class="mcard"><span class="n">After release</span><p><i class="sw" style="background:#2f5d8a"></i>Once released from Fort Jefferson, the men we can trace went home to the states where they were born or settled in the free North.</p></div></div>
+    </div>
+  </section>
+  <div class="wrap"><div class="figs" id="figs"></div></div>
+  <script>{const r=document.documentElement;if(r.classList.contains("held")){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){r.classList.remove("held");io.disconnect()}},{threshold:.35});io.observe(document.getElementById("top"))}}</script>
+
+  <section class="quote" hidden><div class="wrap">
+    <p class="eyebrow">In their words</p>
+    <q>God damn you Major Shaw … you had better send me to Tortugas; for if I get out of this, I will have revenge.</q>
+    <div class="who">John L. Jackson, Fort Butler, Louisiana, 1 August 1865</div>
+    <div class="small">Sample quote from the records. Replace it with the one you choose.</div>
+  </div></section>
+
+  <section class="band" id="after" style="padding-top:0" hidden><div class="wrap">
+    <p class="eyebrow">After release</p>
+    <div class="sec-h"><h2>Where did they go?</h2><p id="aftersum"></p></div>
+    <div class="grid" id="aftergrid"></div>
+    <p class="note">How matches were made: a man counts as placed only when a pension index card (NARA T288) names his company in this regiment, or a census entry fits his birthplace, race and family. “Probable” means a rare name with race, state and age agreeing but no second identifier; “Possible” means only a name and place fit. Pattern so far: men who already had a Providence household when they enlisted tended to stay in Rhode Island, and New York was the most common destination for those who left (post-war tracing memos, 5 and 6 Dec. 2026).</p>
+  </div></section>
+
+  <section class="band" id="timeline"><div class="wrap">
+    <p class="eyebrow">Timeline</p>
+    <div class="sec-h">
+      <h2>The broader timeline</h2>
+    </div>
+    
+    <div class="vt" id="vt"></div>
+  </div></section>
+
+  <section class="band" id="soldiers" style="padding-top:0"><div class="wrap">
+    <p class="eyebrow">The men</p><div class="sec-h"><h2>The soldiers</h2><p id="rostercount"></p></div>
+    <div class="tools">
+      <label class="ui" for="q" style="position:absolute;left:-9999px">Search</label>
+      <input id="q" type="search" placeholder="Search by name, charge, birthplace, job or where he went">
+      <select id="fev" aria-label="Filter by event"><option value="">All events</option></select>
+      <select id="fpost" aria-label="Filter by what happened after release"><option value="">All outcomes</option><option value="home">Went back to birth state</option><option value="moved">Settled elsewhere</option><option value="unknown">Not identified</option><option value="died">Died in service</option><option value="nottraced">Not traced</option></select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div></section>
+
+  <section class="band" id="all-events" style="padding-top:0" hidden><div class="wrap">
+    <p class="eyebrow">Events</p><div class="sec-h"><h2>Events in the regiment</h2><p>Three events sit at the center of this story. Every other case is gathered under Other cases and sorted by charge.</p></div>
+    <div class="elist" id="elist2"></div>
+  </div></section>
+</main>
+
+<main id="person"><div class="wrap">
+  <div class="ph"><a class="back" href="#soldiers">← All soldiers</a><h1 id="pname"></h1><div class="pmeta" id="pmeta"></div></div>
+  <div class="pquote" id="pquote"></div>
+  <div class="pgrid">
+    <div class="pmap"><svg id="pmap" role="img" aria-label="Map of this soldier's journey"></svg></div>
+    <div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t-prof" aria-selected="true">Profile</button>
+        <button role="tab" id="t-cm" aria-selected="false">Court-martial</button>
+        <button role="tab" id="t-jr" aria-selected="false">Journey</button>
+      </div>
+      <div id="tabbody"></div>
+      <div class="pn" id="pn"></div>
+    </div>
+  </div>
+</div></main>
+
+<main id="events" class="view"><div class="wrap">
+  <div class="ph"><a class="back" href="#timeline">← Timeline</a><p class="eyebrow">Events</p><h1>Events in the regiment</h1><p class="deck">Each event is a moment when men of the regiment were charged. Some were tried together; some ended up at Fort Jefferson on the same day.</p></div>
+  <div class="elist" id="elist"></div>
+</div></main>
+
+<main id="event" class="view"><div class="wrap">
+  <div class="ph"><a class="back" href="#timeline">← Timeline</a><h1 id="ename"></h1><div class="pmeta" id="emeta"></div></div>
+  <div class="pquote" id="equote"></div>
+  <div class="evgrid">
+    <div><div id="ebody"></div><div class="pn" id="epn"></div></div>
+    <div><h3 style="margin-bottom:10px" id="emencount"></h3><div class="men" id="emen"></div></div>
+  </div>
+</div></main>
+
+<footer><div class="wrap">Prototype. Data from the project’s two spreadsheets (FamilySearch and Lowry notes) and the post-war tracing memos of 5 and 6 December 2026, which draw on the RI State Archives roster and, via FamilySearch, the U.S. census, the NARA T288 pension index and Find a Grave (record IDs shown as 1:1:… ARKs). Tags: <span class="badge b-rec">Record</span> from the spreadsheets, <span class="badge b-guess">Guess</span> inferred by the site builder, <span class="badge b-todo">Research needed</span>. Post-war matches: <span class="badge b-rec">Record</span> confirmed, <span class="badge b-prob">Probable match</span>, <span class="badge b-poss">Possible match</span>. Court-martial charges, pleas, sentences, reviews and quotes come from the court-martial files (transcriptions and cross-case summary of 5 Dec. 2026), with file and PDF page given for each quote. Base map: U.S. Census and Natural Earth via us-atlas and world-atlas.</div></footer>
+
+<script src="base.js"></script>
+<script src="data.js"></script>
+<script src="cmimg.js"></script>
+<script>
+{
+const B=window.BASE,P=window.PLACES,E=window.EVENTS,S=window.SOLDIERS;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const myf=lat=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));
+const Y0=myf(B.LAT1);
+const prj=([lon,lat])=>[(lon-B.LON0)*Math.PI/180*B.sx,(Y0-myf(lat))*B.sx];
+const MON=["Jan.","Feb.","March","April","May","June","July","Aug.","Sept.","Oct.","Nov.","Dec."];
+const pd=s=>{if(!s)return null;const a=s.split("-").map(Number);return new Date(a[0],(a[1]||1)-1,a[2]||1)};
+const fd=(s,c)=>{if(!s)return "Date unknown";const a=s.split("-").map(Number);if(a.length===1)return (c?"c. ":"")+a[0];if(a.length===2)return `${MON[a[1]-1]} ${a[0]}`;return `${MON[a[1]-1]} ${a[2]}, ${a[0]}`};
+const BADGE={rec:["b-rec","Record"],guess:["b-guess","Guess"],todo:["b-todo","Research needed"],prob:["b-prob","Probable match"],poss:["b-poss","Possible match"]};
+const SHEET={cm:["b-cm","Court-martial file"],fs:["b-fs","FamilySearch notes"],na:["b-na","Never arrived"]};
+const badge=k=>`<span class="badge ${BADGE[k][0]}">${BADGE[k][1]}</span>`;
+
+/* smooth line through points (Catmull-Rom to cubic Bezier) */
+const smooth=pts=>{let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+  return d};
+const arc=(a,b,bend=.18)=>{const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];
+  return `M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${(mx-dy*bend).toFixed(1)} ${(my+dx*bend).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`};
+/* sea lanes: the Atlantic coast and around the Florida Keys */
+const SEA_S=[[-71.2,40.9],[-73.6,38.2],[-75.2,35.0],[-78.6,31.6],[-79.6,27.4],[-80.6,24.6],[-83.4,24.3],[-86.6,27.6],[-89.2,29.0]];
+const GULF=[[-87.2,26.4]];
+const isNorth=ll=>ll[1]>34&&ll[0]>-84.5, isWest=ll=>ll[0]<-84.5&&ll[1]<34, isFJ=k=>k==="fj";
+const leg=(ka,kb)=>{const a=P[ka].ll,b=P[kb].ll;let mid=[];
+  if(isNorth(a)&&isWest(b))mid=SEA_S;
+  else if(isWest(a)&&isNorth(b))mid=[...SEA_S].reverse();
+  else if((isWest(a)&&isFJ(kb))||(isFJ(ka)&&isWest(b)))mid=GULF;
+  else if(isFJ(ka)&&b[0]<-84.5)mid=GULF;
+  else if(isFJ(ka)&&isNorth(b))mid=[[-80.6,24.6],[-79.6,27.4],[-78.6,31.6],[-75.2,35.0]];
+  if(!mid.length)return arc(prj(a),prj(b),ka===kb?0:.15);
+  return smooth([a,...mid,b].map(prj))};
+
+const base=(o)=>`<rect x="-500" y="-500" width="2000" height="1900" fill="var(--sea)"/>
+ <path d="${B.other}" fill="var(--oland)" stroke="var(--lstroke)" stroke-width="${.6*o.k}"/>
+ ${Object.values(B.states).map(d=>`<path d="${d}" fill="var(--land)" stroke="var(--lstroke)" stroke-width="${.6*o.k}"/>`).join("")}`;
+const lbl=(ll,t,o,dx=8,dy=4,anchor="start",w=600)=>{const [x,y]=prj(ll);return `<text x="${x+dx*o.k}" y="${y+dy*o.k}" font-size="${13*o.k}" font-weight="${w}" text-anchor="${anchor}" style="stroke-width:${4*o.k}px">${esc(t)}</text>`};
+const dot=(ll,r,fill,o)=>{const [x,y]=prj(ll);return `<circle cx="${x}" cy="${y}" r="${r*o.k}" fill="${fill}" stroke="var(--land)" stroke-width="${1.5*o.k}"/>`};
+const animate=(svg,key)=>{const first=svg.dataset.k!==key&&svg.clientWidth>0;if(svg.clientWidth>0)svg.dataset.k=key;svg.querySelectorAll(".draw").forEach(p=>{if(!first){p.classList.remove("draw");return}const L=p.getTotalLength();if(!L){p.classList.remove("draw");return}p.style.strokeDasharray=L;p.style.setProperty("--len",L)})};
+
+/* ---------- overview map ---------- */
+const big=$("bigmap");
+function drawBig(){return drawMapN()}
+function drawMapN(){
+  const vb=[20,95,B.W-20,B.H-95],k=Math.max(1,B.W/Math.max(big.clientWidth,1)*.9);
+  big.setAttribute("viewBox",vb.join(" "));
+  const homes={};S.forEach(s=>{if(s.born&&!P[s.born].unc)homes[s.born]=(homes[s.born]||0)+1});
+  const prov=P.prov.ll;
+  const ln=(d,col,w)=>`<path class="rl" d="${d}" fill="none" stroke="#2b2118" stroke-opacity=".55" stroke-width="${(w+1.8)*k}" stroke-linecap="round"/><path class="rl arw" d="${d}" fill="none" stroke="${col}" stroke-width="${w*k}" stroke-linecap="round" data-col="${col}" data-w="${w}"/>`;
+  const lb=(ll,t,dx,dy,anc="start")=>{const [x,y]=prj(ll);return `<text class="lb" x="${x+dx*k}" y="${y+dy*k}" text-anchor="${anc}" style="font:700 ${12.5*k}px 'Libre Caslon Text',Georgia,serif;letter-spacing:.12em;fill:#2b2118;stroke:#f3e8cc;stroke-width:${3.5*k}px;paint-order:stroke">${t}</text>`};
+  let L1="",L2="",L3="",L4="";
+  for(const [kp,n] of Object.entries(homes))if(kp!=="prov")L1+=ln(arc(prj(P[kp].ll),prj(prov),.2),"#fff",.9+n*.25);
+  L1+=lb(prov,"PROVIDENCE, R.I.",-12,-12,"end");
+  L2+=ln(leg("prov","nola"),"#f2c230",3.2)+ln(arc(prj(P.nola.ll),prj(P.esper.ll),.12),"#f2c230",2.4)+ln(arc(prj(P.nola.ll),prj(P.plaq.ll),.3),"#f2c230",2.4);
+  L2+=lb(P.esper.ll,"FORT ESPERANZA, TEXAS",0,24,"middle")+lb(P.plaq.ll,"PLAQUEMINE, LA.",-10,-12,"end")+lb(P.nola.ll,"NEW ORLEANS, LA.",12,18);
+  L3+=ln(smooth([P.esper.ll,[-93,27.2],[-89.2,26.2],...GULF,P.fj.ll].map(prj)),"#a3201b",2.8)+ln(smooth([P.plaq.ll,[-89.6,28.6],...GULF,P.fj.ll].map(prj)),"#a3201b",2.8);
+  {const [x,y]=prj(P.fj.ll),r=7*k;L3+=`<path class="lb" d="M${x} ${y-r}L${x+r} ${y}L${x} ${y+r}L${x-r} ${y}Z" fill="#2b2118"/>`}
+  L3+=lb(P.fj.ll,"FORT JEFFERSON,",14,-4)+lb(P.fj.ll,"DRY TORTUGAS",14,12);
+  const dest={};S.forEach(s=>{if(s.post&&s.post.conf==="Confirmed")s.post.pls.forEach(kp=>dest[kp]=(dest[kp]||0)+1)});
+  const NB=[[-80.6,24.6],[-79.6,27.4],[-78.6,31.6],[-75.2,35.0]];
+  for(const [kp,n] of Object.entries(dest)){const ll=P[kp].ll;L4+=ln(isNorth(ll)?smooth([P.fj.ll,...NB,ll].map(prj)):arc(prj(P.fj.ll),prj(ll),.2),"#2f5d8a",1.4+n*.3);if(kp!=="prov")L4+=lb(ll,P[kp].n.split(",")[0].toUpperCase(),10,-8)}
+  big.innerHTML=baseA({k})+[L1,L2,L3,L4].map((h,i)=>`<g class="lay" data-i="${i+1}">${h}</g>`).join("");
+  big.querySelectorAll(".arw").forEach(p=>{const L=p.getTotalLength();if(!L)return;const a=p.getPointAtLength(L),b=p.getPointAtLength(Math.max(0,L-2*k)),ang=Math.atan2(a.y-b.y,a.x-b.x),s=(5+ +p.dataset.w*1.7)*k,w=s*.55;
+    const bx=a.x-Math.cos(ang)*s,by=a.y-Math.sin(ang)*s,nx=-Math.sin(ang)*w,ny=Math.cos(ang)*w;
+    const t=document.createElementNS("http://www.w3.org/2000/svg","path");t.setAttribute("class","ah");t.setAttribute("d",`M${a.x+Math.cos(ang)*s*.25} ${a.y+Math.sin(ang)*s*.25}L${bx+nx} ${by+ny}L${bx-nx} ${by-ny}Z`);t.setAttribute("fill",p.dataset.col);t.setAttribute("stroke","#2b2118");t.setAttribute("stroke-width",.8*k);t.setAttribute("stroke-linejoin","round");p.parentNode.appendChild(t)});
+  setLayers(+(big.dataset.l||0),true);
+}
+function setLayers(l,instant){big.dataset.l=l;
+  big.querySelectorAll(".lay").forEach(G=>{const on=+G.dataset.i<=l,was=G.classList.contains("on");G.classList.toggle("on",on);
+    const ps=[...G.querySelectorAll(".rl")],anim=on&&!was&&!instant;let last=0;
+    ps.forEach((p,j)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;
+      if(!anim){p.style.transition="none";p.style.strokeDashoffset=on?0:L;return}
+      const dl=Math.floor(j/2)*Math.min(.12,1.2/Math.max(1,ps.length/2));last=Math.max(last,dl);
+      p.style.transition="none";p.style.strokeDashoffset=L;p.getBoundingClientRect();
+      p.style.transition=`stroke-dashoffset 1.6s cubic-bezier(.45,0,.2,1) ${dl}s`;p.style.strokeDashoffset=0});
+    G.querySelectorAll(".ah,.lb").forEach(x=>x.style.transitionDelay=anim?(last+1.3)+"s":"0s")})}
+const ST={free:["Maine","New Hampshire","Vermont","Massachusetts","Rhode Island","Connecticut","New York","New Jersey","Pennsylvania","Ohio","Indiana","Illinois","Michigan","Wisconsin","Minnesota","Iowa","Kansas","California","Oregon"],border:["Delaware","Maryland","Kentucky","Missouri","West Virginia","District of Columbia"],csa:["South Carolina","Mississippi","Florida","Alabama","Georgia","Louisiana","Texas","Virginia","Arkansas","North Carolina","Tennessee"]};
+const FILL={free:"#c3aebb",border:"#b9a466",csa:"#eba35a"};
+const stCat=n=>Object.keys(ST).find(c=>ST[c].includes(n));
+const baseA=o=>`<rect x="-500" y="-500" width="2000" height="1900" fill="#cdbd8f"/><path d="${B.other}" fill="#f2e7c9" stroke="#8a7a5c" stroke-width="${.6*o.k}"/>${Object.entries(B.states).map(([n,d])=>`<path d="${d}" fill="${FILL[stCat(n)]||"#efc3b6"}" stroke="#b3322b" stroke-width="${.9*o.k}" stroke-linejoin="round"/>`).join("")}`;
+{const mm=document.getElementById("minimap");if(mm){mm.setAttribute("viewBox",[20,95,B.W-20,B.H-95].join(" "));mm.innerHTML=baseA({k:1.3});mm.dataset.done=1}}
+function drawMapA(){
+  const vb=[20,95,B.W-20,B.H-95],k=Math.max(1,B.W/Math.max(big.clientWidth,1)*.9),o={k};
+  big.setAttribute("viewBox",vb.join(" "));
+  const homes={};S.forEach(s=>{if(s.born&&!/unconfirmed/.test(P[s.born].n))homes[s.born]=(homes[s.born]||0)+1});
+  const prov=P.prov.ll;let g=baseA(o);
+  const line=(d,col,w,delay)=>`<path class="draw" d="${d}" fill="none" stroke="#2b2118" stroke-width="${(w+1.8)*k}" stroke-linecap="round" opacity=".6" style="animation-delay:${delay}s"/><path class="draw" d="${d}" fill="none" stroke="${col}" stroke-width="${w*k}" stroke-linecap="round" style="animation-delay:${delay}s"/>`;
+  for(const [kp,n] of Object.entries(homes))g+=line(arc(prj(P[kp].ll),prj(prov),.2),"#fff",.9+n*.25,0);
+  g+=line(leg("prov","nola"),"#f2c230",3.2,1.4);
+  g+=line(arc(prj(P.nola.ll),prj(P.esper.ll),.12),"#f2c230",2.4,3);
+  g+=line(arc(prj(P.nola.ll),prj(P.plaq.ll),.3),"#f2c230",2.4,3);
+  g+=line(smooth([P.esper.ll,[-93,27.2],[-89.2,26.2],...GULF,P.fj.ll].map(prj)),"#a3201b",2.8,4.4);
+  g+=line(smooth([P.plaq.ll,[-89.6,28.6],...GULF,P.fj.ll].map(prj)),"#a3201b",2.8,4.4);
+  const dest={};S.forEach(s=>{if(s.post&&s.post.conf==="Confirmed")s.post.pls.forEach(kp=>dest[kp]=(dest[kp]||0)+1)});
+  const NB=[[-80.6,24.6],[-79.6,27.4],[-78.6,31.6],[-75.2,35.0]];
+  for(const [kp,n] of Object.entries(dest)){const ll=P[kp].ll;g+=line(isNorth(ll)?smooth([P.fj.ll,...NB,ll].map(prj)):arc(prj(P.fj.ll),prj(ll),.2),"#2f5d8a",1.4+n*.3,6)}
+  const dt=(ll,r,f)=>{const [x,y]=prj(ll);return `<circle cx="${x}" cy="${y}" r="${r*k}" fill="${f}" stroke="#2b2118" stroke-width="${1.2*k}"/>`};
+  for(const kp of Object.keys(homes))g+=dt(P[kp].ll,2.6,"#fff");
+  for(const kp of Object.keys(dest))g+=dt(P[kp].ll,3.4,"#2f5d8a");
+  g+=dt(prov,5.5,"#f2c230")+dt(P.nola.ll,4.5,"#f2c230")+dt(P.plaq.ll,4.5,"#f2c230")+dt(P.esper.ll,4.5,"#f2c230");
+  {const [x,y]=prj(P.fj.ll),r=7*k;g+=`<path d="M${x} ${y-r}L${x+r} ${y}L${x} ${y+r}L${x-r} ${y}Z" fill="#2b2118"/>`}
+  const L=(ll,t,dx,dy,anc="start")=>{const [x,y]=prj(ll);return `<text x="${x+dx*k}" y="${y+dy*k}" text-anchor="${anc}" style="font:700 ${12.5*k}px 'Libre Caslon Text',Georgia,serif;letter-spacing:.12em;fill:#2b2118;stroke:#f3e8cc;stroke-width:${3.5*k}px;paint-order:stroke">${t}</text>`};
+  g+=L(prov,"PROVIDENCE, R.I.",-10,-12,"end");
+  g+=L(P.esper.ll,"FORT ESPERANZA, TEXAS",0,24,"middle");
+  g+=L(P.plaq.ll,"PLAQUEMINE, LA.",-10,-10,"end");
+  g+=L(P.nola.ll,"NEW ORLEANS, LA.",12,18);
+  g+=L(P.fj.ll,"FORT JEFFERSON,",14,-4)+L(P.fj.ll,"DRY TORTUGAS",14,12);
+  big.innerHTML=g;animate(big,"big");
+  const mm=$("minimap");if(mm&&!mm.dataset.done){mm.setAttribute("viewBox",vb.join(" "));mm.innerHTML=baseA(o);mm.dataset.done=1}
+}
+function drawMap(){
+  const vb=[20,95,B.W-20,B.H-95],k=Math.max(1,B.W/Math.max(big.clientWidth,1)*.9),o={k};
+  big.setAttribute("viewBox",vb.join(" "));
+  const homes={};S.forEach(s=>{if(s.born&&!/unconfirmed/.test(P[s.born].n))homes[s.born]=(homes[s.born]||0)+1});
+  const prov=P.prov.ll;let g=base(o);
+  const line=(d,col,w,delay,op=1)=>`<path class="draw" d="${d}" fill="none" stroke="${col}" stroke-width="${w*k}" stroke-linecap="round" opacity="${op}" style="animation-delay:${delay}s"/>`;
+  for(const [kp,n] of Object.entries(homes))g+=line(arc(prj(P[kp].ll),prj(prov),.2),"#fff",.9+n*.25,0,.8);
+  g+=line(leg("prov","nola"),"var(--gold)",3.5,1.4);
+  g+=line(arc(prj(P.nola.ll),prj(P.esper.ll),.12),"var(--gold)",2.5,3);
+  g+=line(arc(prj(P.nola.ll),prj(P.plaq.ll),.3),"var(--gold)",2.5,3);
+  g+=line(smooth([P.esper.ll,[-93,27.2],[-89.2,26.2],...GULF,P.fj.ll].map(prj)),"var(--brick)",3,4.4);
+  g+=line(smooth([P.plaq.ll,[-89.6,28.6],...GULF,P.fj.ll].map(prj)),"var(--brick)",3,4.4);
+  const dest={};S.forEach(s=>{if(s.post&&s.post.conf==="Confirmed")s.post.pls.forEach(kp=>dest[kp]=(dest[kp]||0)+1)});
+  const NB=[[-80.6,24.6],[-79.6,27.4],[-78.6,31.6],[-75.2,35.0]];
+  for(const [kp,n] of Object.entries(dest)){const ll=P[kp].ll;g+=line(isNorth(ll)?smooth([P.fj.ll,...NB,ll].map(prj)):arc(prj(P.fj.ll),prj(ll),.2),"#9cc3e4",1.4+n*.3,6)}
+  for(const kp of Object.keys(homes))g+=dot(P[kp].ll,3,"#fff",o);
+  for(const kp of Object.keys(dest))g+=dot(P[kp].ll,4,"#9cc3e4",o);
+  g+=dot(prov,6,"var(--gold)",o)+dot(P.nola.ll,5,"var(--gold)",o)+dot(P.plaq.ll,5,"var(--gold)",o)+dot(P.esper.ll,5,"var(--gold)",o)+dot(P.fj.ll,8,"var(--brick)",o);
+  big.innerHTML=g;animate(big,"big");
+  const mm=$("minimap");if(mm&&!mm.dataset.done){mm.setAttribute("viewBox",vb.join(" "));mm.innerHTML=base(o);mm.dataset.done=1}
+}
+function drawBigOld(){
+  const vb=[20,95,B.W-20,B.H-95],k=Math.max(1,B.W/Math.max(big.clientWidth,1)*.9),o={k};
+  big.setAttribute("viewBox",vb.join(" "));
+  const homes={};S.forEach(s=>{if(s.born)homes[s.born]=(homes[s.born]||0)+1});
+  const prov=P.prov.ll;
+  let g=base(o);
+  for(const [kp,n] of Object.entries(homes))g+=`<path class="draw" d="${arc(prj(P[kp].ll),prj(prov),.2)}" fill="none" stroke="var(--home)" stroke-width="${(.8+n*.2)*k}" stroke-linecap="round" opacity=".55"/>`;
+  g+=`<path class="draw" d="${leg("prov","nola")}" fill="none" stroke="var(--blue)" stroke-width="${3.5*k}" stroke-linecap="round"/>`;
+  g+=`<path class="draw" d="${arc(prj(P.nola.ll),prj(P.esper.ll),.12)}" fill="none" stroke="var(--blue)" stroke-width="${2*k}" stroke-linecap="round"/>`;
+  g+=`<path class="draw" d="${arc(prj(P.nola.ll),prj(P.plaq.ll),.3)}" fill="none" stroke="var(--blue)" stroke-width="${2*k}" stroke-linecap="round"/>`;
+  g+=`<path class="draw" d="${smooth([P.plaq.ll,[-89.6,28.6],...GULF,P.fj.ll].map(prj))}" fill="none" stroke="var(--brick)" stroke-width="${3.5*k}" stroke-linecap="round" style="animation-delay:.8s"/>`;
+  const dest={};S.forEach(s=>{if(!s.post)return;s.post.pls.forEach(kp=>{const d=dest[kp]||(dest[kp]={n:0,sure:0});d.n++;if(s.post.conf!=="Possible")d.sure++})});
+  for(const [kp,d] of Object.entries(dest)){const ll=P[kp].ll;g+=`<path d="${arc(prj(P.fj.ll),prj(ll),ll[0]<-84.5?.2:-.1)}" fill="none" stroke="var(--brick)" stroke-width="${(.9+Math.min(d.n,6)*.15)*k}" stroke-dasharray="${d.sure?`${5*k} ${5*k}`:`${1.2*k} ${4*k}`}" stroke-linecap="round" opacity=".4"/>`}
+  for(const kp of Object.keys(homes))g+=dot(P[kp].ll,3.2,"var(--home)",o);
+  for(const kp of Object.keys(dest)){const [x,y]=prj(P[kp].ll);g+=`<circle cx="${x}" cy="${y}" r="${3*k}" fill="var(--sea)" stroke="var(--brick)" stroke-width="${1.2*k}" opacity=".7"/>`}
+  g+=dot(prov,7,"var(--blue)",o)+dot(P.nola.ll,5,"var(--blue)",o)+dot(P.plaq.ll,5,"var(--blue)",o)+dot(P.esper.ll,5,"var(--blue)",o)+dot(P.fj.ll,9,"var(--brick)",o);
+  const sent=S.filter(s=>s.arrived).length,known=Object.values(homes).reduce((a,b)=>a+b,0);
+  g+=lbl(prov,`Providence: all enlisted here; ${dest.prov?dest.prov.n:0} stayed after release`,o,-6,-14,"end",800);
+  if(dest.chicago)g+=lbl(P.chicago.ll,"Chicago",o,8,-8);
+  if(dest.whiteco)g+=lbl(P.whiteco.ll,"White Co., Ark.",o,8,-8);
+  if(dest.detroit)g+=lbl(P.detroit.ll,"Detroit?",o,8,-8);
+  
+  g+=lbl(P.plaq.ll,"Plaquemine",o,8,-10,"start");
+  g+=lbl(P.nola.ll,"New Orleans",o,12,14);
+  g+=lbl(P.esper.ll,"Fort Esperanza, Tex.",o,0,20,"middle");
+  g+=lbl(P.fj.ll,`Fort Jefferson: ${sent} men imprisoned`,o,14,-12,"start",800);
+  if(big.clientWidth>640)g+=lbl([-76.2,30.2],"By sea, Dec. 1863–April 1864",o,0,0,"start",400);
+  big.innerHTML=g;animate(big,"big");
+  $("states").textContent=`Birthplace known for ${known} of ${S.length} men. `+Object.entries(Object.values(homes).length?Object.entries(homes).reduce((m,[kp,n])=>(m[P[kp].st]=(m[P[kp].st]||0)+n,m),{}):{}).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`${s} ${n}`).join(", ")+". The rest: research needed.";
+  {const pl=S.filter(s=>s.post&&(s.post.cat==="home"||s.post.cat==="moved")),bySt={};pl.forEach(s=>bySt[s.post.st]=(bySt[s.post.st]||0)+1);
+   $("poststates").textContent=`After release, placed for ${pl.length} of ${S.length} men: `+Object.entries(bySt).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`${s} ${n}`).join(", ")+`. ${pl.filter(s=>s.post.cat==="home").length} went back to their birth state.`}
+}
+const roBig=new ResizeObserver(drawBig);roBig.observe(big);
+{const topSec=$("top"),steps=[...topSec.querySelectorAll(".mstep")];
+  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(x=>{const s=x.target,l=+s.dataset.l;s.classList.toggle("on",x.isIntersecting);
+      if(x.isIntersecting){setLayers(Math.min(l,4));topSec.classList.toggle("done",l>=4)}
+      else if(l===1&&x.boundingClientRect.top>0){setLayers(0);topSec.classList.remove("done")}}),{rootMargin:"-42% 0px -42% 0px"});
+    steps.forEach(s=>io.observe(s))}
+  else{steps.forEach(s=>s.classList.add("on"));setLayers(4,true);topSec.classList.add("done")}}
+
+/* key figures */
+{const sent=S.filter(s=>s.arrived).length,after=S.filter(s=>s.released&&pd(s.released)>new Date(1865,3,9)).length;
+ $("figs").innerHTML=[[S.length,"men in this study"],[sent,"recorded arriving at Fort Jefferson"],[S.filter(s=>s.post&&(s.post.cat==="home"||s.post.cat==="moved")).length,"placed after the war, as far as known"],[after,"released after Appomattox, as far as known"]].map(([b,t])=>`<div class="fig1"><b>${b}</b><span>${t}</span></div>`).join("")}
+
+/* ---------- after release ---------- */
+{
+  const SN={RI:"Rhode Island",NY:"New York",NJ:"New Jersey",PA:"Pennsylvania",CT:"Connecticut",DE:"Delaware",IL:"Illinois",AR:"Arkansas",MI:"Michigan"};
+  const has=S.filter(s=>s.post),pl=has.filter(s=>s.post.cat==="home"||s.post.cat==="moved");
+  const cnt=c=>has.filter(s=>s.post.cat===c).length,men1=n=>n+(n===1?" man":" men");
+  $("aftersum").textContent=`${pl.length} of ${S.length} men can be placed after the war. ${cnt("home")} went back to the state where they were born and ${cnt("moved")} settled somewhere else, most often Providence. ${cnt("died")} died in service, ${cnt("unknown")} could not be identified, and ${cnt("nottraced")} sit outside the regiment's state roster.`;
+  const cb=c=>badge(c==="Confirmed"?"rec":c==="Probable"?"prob":"poss");
+  const li=s=>`<li><a href="#soldier-${s.id}">${esc(s.name)}</a> ${cb(s.post.conf)}<br>${esc(s.post.where)}${s.born?" · born "+esc(P[s.born].n.split(" (")[0]):""}</li>`;
+  const groups={};pl.forEach(s=>(groups[s.post.st]=groups[s.post.st]||[]).push(s));
+  let h=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length).map(([st,men])=>`<div class="acard"><b>${esc(SN[st]||st)}</b><div class="m">${men1(men.length)} · ${men.filter(s=>s.post.cat==="home").length} back in his birth state</div><ul>${men.map(li).join("")}</ul></div>`).join("");
+  const rest=(c,t,withEv)=>{const men=has.filter(s=>s.post.cat===c);return men.length?`<div class="acard"><b>${t}</b><div class="m">${men1(men.length)}</div><ul>${men.map(s=>`<li><a href="#soldier-${s.id}">${esc(s.name)}</a>${withEv?"<br>"+esc(s.post.ev):""}</li>`).join("")}</ul></div>`:""};
+  h+=rest("died","Died in service",true)+rest("unknown","Not identified",false)+rest("nottraced","Not traced",false);
+  $("aftergrid").innerHTML=h;
+}
+
+/* ---------- vertical timeline + event pages ---------- */
+const H=window.HISTORY;
+const menOf=id=>S.filter(s=>s.ev.includes(id));
+const nm=n=>n+(n===1?" man":" men");
+const MAJ=E.filter(e=>!e.kind&&e.id!=="other"&&e.date).sort((a,b)=>a.date.localeCompare(b.date));
+const SUB=[...E.filter(e=>e.kind),E.find(e=>e.id==="other")].filter(Boolean);
+const othMen=()=>S.filter(s=>SUB.some(g=>s.ev.includes(g.id)));
+const OTH={id:"others",s:"Other cases",t:"Other cases",when:"1863 to 1865",date:(MAJ.length?MAJ[MAJ.length-1].date:"1864-06")+"z",
+ d:"Besides the three events, men of the regiment were sent to Fort Jefferson for the ordinary offenses of army life: falling asleep on guard, deserting, threatening an officer, and fighting. Each tab gathers the cases of one kind."};
+const EV=[...MAJ,OTH];
+const subName=g=>g.id==="other"?"Unsorted":g.s;
+const ecard=(e,long)=>{const o=e.id==="others",n=o?othMen().length:menOf(e.id).length;
+  const meta=o?`${esc(e.when)} · ${nm(n)}`:`${mo(e.date)} · ${e.place?esc(P[e.place].n.split(",")[0]):""} · ${nm(n)}`;
+  return `<a class="ecard" href="#event-${e.id}"><span>${meta}</span><b>${esc(long?e.t:e.s)}</b>${long?`<p>${esc(e.d.split("\n\n")[0])}</p>`:""}${o?`<span>${SUB.map(subName).map(esc).join(" · ")}</span>`:""}<span class="go">${o?"See the cases":"See the event"} →</span></a>`};
+const mo=d=>fd(d).replace(/ \d+,/,"");
+const ecardOld=(e,long)=>`<a class="ecard" href="#event-${e.id}"><span>${e.kind?"Common charge · "+esc(e.when)+" · "+nm(menOf(e.id).length)+"</span><b>"+esc(long?e.t:e.s)+"</b>"+(long?"<p>"+esc(e.d.split("\n\n")[0])+"</p>":"")+"<span class=go>See the cases →</span></a>":""}${e.kind?"<!--":""}<span>${mo(e.date)} \u00b7 ${e.place?esc(P[e.place].n.split(",")[0]):""} \u00b7 ${nm(menOf(e.id).length)}</span><b>${esc(long?e.t:e.s)}</b>${long?`<p>${esc(e.d.split("\n\n")[0])}</p>`:""}<span class="go">See the event →</span></a>${e.kind?"-->":""}`;
+{
+  const items=[...EV.map(e=>({d:e.date,e})),...H.map(([d,t,lab])=>({d,t,lab}))].sort((a,b)=>a.d.localeCompare(b.d));
+  let y=0,h="";
+  for(const it of items){const yy=+it.d.slice(0,4);if(yy!==y){y=yy;h+=`<div class="vy"><b><span>${y}</span></b></div>`}
+    h+=it.e?`<div class="vr e"><div></div><i class="mk"></i>${ecard(it.e)}</div>`
+           :`<div class="vr h"><div class="lt"><span class="dt">${fd(it.d)}</span>${esc(it.t)}</div><i class="mk"></i><div></div></div>`}
+  $("vt").innerHTML=h;
+  {const SHORT={
+     rollcall:"On March 17, 1864, on Matagorda Island, Texas, almost no one answered the roll. The men believed answering meant accepting $7 a month instead of the $13 they had been promised, and the army treated their silence as defiance and court-martialed eight of them.",
+     mutiny:"Thirteen days later at Fort Esperanza, Lt. Charles H. Potter shot Corporal Charles Cooley in the back of the head, and a crowd of soldiers refused orders to return to their tents. The army called it a mutiny and court-martialed Cooley and five others.",
+     "camp-shaw":"On the night of May 6, 1864, soldiers slipped out of Camp Shaw near Plaquemine, Louisiana, and two Black sisters living nearby were forced from their home and sexually assaulted. Four men were convicted, but the verdict was thrown out because the prosecutor had never been sworn in.",
+     others:"Most men sent to Fort Jefferson were tried for the ordinary offenses of army life: falling asleep on guard, desertion, threatening an officer, and assault."};
+   const OQ="I went to New Orleans to have a time.";
+   const a=prj([-98.4,31.4]),b=prj([-87.8,27.6]),VB=[a[0],a[1],b[0]-a[0],b[1]-a[1]],mk=VB[2]/430;
+   const mapFor=e=>{const o=e.id==="others",pls=o?["esper","plaq","parapet","dville","brashear","nola"]:[e.place];
+     let g=baseA({k:mk*1.3});
+     const T=(ll,t,sz,st,fl)=>{const [x,y]=prj(ll);return `<text x="${x}" y="${y}" text-anchor="middle" style="font:${st} ${sz*mk}px 'Libre Caslon Text',Georgia,serif;letter-spacing:.35em;fill:${fl};stroke:none">${t}</text>`};
+     g+=T([-92.4,30.95],"LOUISIANA",15,"700","rgba(43,33,24,.55)")+T([-97.2,30.6],"TEXAS",15,"700","rgba(43,33,24,.55)")+T([-90.6,28.2],"GULF OF MEXICO",13,"italic 400","rgba(43,33,24,.5)");
+     pls.forEach((kp,i)=>{const [x,y]=prj(P[kp].ll);g+=`<circle class="mk" cx="${x}" cy="${y}" r="${(o?6:9)*mk}" fill="#a3201b" stroke="#2b2118" stroke-width="${1.5*mk}" style="transform-box:fill-box;transform-origin:center;animation-delay:${.6+i*.12}s"/>`;
+       if(!o)g+=`<circle class="mk" cx="${x}" cy="${y}" r="${17*mk}" fill="none" stroke="#a3201b" stroke-width="${1.5*mk}" opacity=".7" style="transform-box:fill-box;transform-origin:center"/>`;
+       if(!o||kp==="esper"||kp==="plaq"||kp==="nola")g+=`<text x="${x}" y="${y-(o?11:24)*mk}" text-anchor="middle" style="font:700 ${12.5*mk}px 'Libre Caslon Text',Georgia,serif;letter-spacing:.06em;fill:#2b2118;stroke:#f3e8cc;stroke-width:${3.5*mk}px;paint-order:stroke">${esc(P[kp].n.split(",")[0].replace(" / Camp Shaw",""))}</text>`});
+     return g};
+   let h3="",yr=0;
+   for(const it of items){const yy=+it.d.slice(0,4);if(yy!==yr){yr=yy;h3+=`<div class="vl-year"><b>${yy}</b></div>`}
+     if(it.e){const e=it.e,o=e.id==="others",n=o?othMen().length:menOf(e.id).length,q=o?OQ:(e.quote?e.quote[0]:""),where=o?"Louisiana and Texas":P[e.place].n.split(",")[0].replace(" / Camp Shaw","");
+       h3+=`<div class="vl-row e"><div></div><i class="vl-mk"></i><article class="vl-ev"><p class="vl-dt">${o?"1863 to 1865":mo(e.date)} · ${esc(where)} · ${nm(n)}</p><h3><a href="#event-${e.id}">${esc(e.t)}</a></h3><figure class="vl-map"><svg viewBox="${VB.join(" ")}" aria-hidden="true">${mapFor(e)}</svg></figure><p class="vl-sum">${esc(SHORT[e.id]||"")}</p>${q?`<blockquote>“${esc(q)}”</blockquote>`:""}<a class="vl-go" href="#event-${e.id}">Read the full account →</a></article></div>`}
+     else h3+=`<div class="vl-row h"><div class="vl-note"><span>${esc(it.lab||fd(it.d))}</span>${esc(it.t)}</div><i class="vl-mk"></i><div></div></div>`}
+   $("vt").innerHTML=`<div class="vl"><div class="vl-line"><i></i></div>${h3}</div>`;
+   const vl=$("vt").querySelector(".vl");
+   const mv=()=>{if(!vl.offsetParent)return;const r=vl.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/Math.max(r.height,1)));vl.style.setProperty("--vp",p.toFixed(3))};
+   addEventListener("scroll",mv,{passive:true});addEventListener("resize",mv);mv();
+   const vn=vl.querySelectorAll(".vl-row,.vl-year");
+   if("IntersectionObserver" in window){const io3=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add("in");else if(x.boundingClientRect.top>0)x.target.classList.remove("in")}),{rootMargin:"0px 0px -30% 0px"});vn.forEach(n=>io3.observe(n))}else vn.forEach(n=>n.classList.add("in"));}
+  if(false){const SHORT={
+     rollcall:"On March 17, 1864, on Matagorda Island, Texas, almost no one answered the roll. The men believed answering meant accepting $7 a month instead of the $13 they had been promised, and the army treated their silence as defiance and court-martialed eight of them.",
+     mutiny:"Thirteen days later at Fort Esperanza, Lt. Charles H. Potter shot Corporal Charles Cooley in the back of the head, and a crowd of soldiers refused orders to return to their tents. The army called it a mutiny and court-martialed Cooley and five others.",
+     "camp-shaw":"On the night of May 6, 1864, soldiers slipped out of Camp Shaw near Plaquemine, Louisiana, and two Black sisters living nearby were forced from their home and sexually assaulted. Four men were convicted, but the verdict was thrown out because the prosecutor had never been sworn in.",
+     others:"Most men sent to Fort Jefferson were tried for the ordinary offenses of army life: falling asleep on guard, desertion, threatening an officer, and assault."};
+   const OQ="I went to New Orleans to have a time.";
+   const STP=items.map(it=>it.e?{e:it.e,d:it.d}:{d:it.d,t:it.t}),N=STP.length;
+   let rail="",yr=0;
+   STP.forEach((st,si)=>{const yy=+st.d.slice(0,4);if(yy!==yr){yr=yy;rail+=`<div class="tl-y">${yy}</div>`}
+     if(st.e){const e=st.e,o=e.id==="others",n=o?othMen().length:menOf(e.id).length;
+       rail+=`<button class="tl-c" data-s="${si}"><span>${o?esc(e.when):mo(e.date)+(e.place?" · "+esc(P[e.place].n.split(",")[0].replace(" / Camp Shaw","")):"")} · ${nm(n)}</span><b>${esc(e.s)}</b><em>See the event →</em><i class="tl-dot"></i></button>`}
+     else rail+=`<button class="tl-c h" data-s="${si}"><span>${fd(st.d)}</span><b>${esc(st.t)}</b><i class="tl-dot"></i></button>`});
+   $("vt").innerHTML=`<div class="tl-pin"><div class="tl-view"><div class="tl-rail"><button class="tl-nav" data-d="-1" aria-label="Previous">‹</button><div class="tl-scroll"><div class="tl-track">${rail}</div></div><button class="tl-nav" data-d="1" aria-label="Next">›</button></div><div class="tl-prog"><i></i></div>
+     <div class="tl-detail"><div><p class="tl-ey"></p><h3></h3><p class="tl-sum"></p><div class="tl-rule"></div><div class="tl-btns"><a class="tl-b p" href="#">Explore the event<span>→</span></a><button class="tl-b" data-d="1">Next<span>→</span></button></div></div><div><div class="tl-map"><svg aria-hidden="true"></svg></div><div class="tl-big"></div></div><div class="tl-q"><p class="lab">From the record</p><blockquote></blockquote></div></div></div></div>`;
+   const vt=$("vt"),pin=vt.querySelector(".tl-pin"),det=vt.querySelector(".tl-detail"),cards=[...vt.querySelectorAll(".tl-c")],sc=vt.querySelector(".tl-scroll"),prog=vt.querySelector(".tl-prog");
+   const a=prj([-98.4,31.4]),b=prj([-87.8,27.6]),VB=[a[0],a[1],b[0]-a[0],b[1]-a[1]],mk=VB[2]/430;
+   const mapFor=e=>{const o=e.id==="others",pls=o?["esper","plaq","parapet","dville","brashear","nola"]:[e.place];
+     let g=baseA({k:mk*1.3});
+     const T=(ll,t,sz,st,fl)=>{const [x,y]=prj(ll);return `<text x="${x}" y="${y}" text-anchor="middle" style="font:${st} ${sz*mk}px 'Libre Caslon Text',Georgia,serif;letter-spacing:.35em;fill:${fl}">${t}</text>`};
+     g+=T([-92.4,30.95],"LOUISIANA",15,"700","rgba(43,33,24,.55)")+T([-97.2,30.6],"TEXAS",15,"700","rgba(43,33,24,.55)")+T([-90.6,28.2],"GULF OF MEXICO",13,"italic 400","rgba(43,33,24,.5)");
+     pls.forEach((kp,i)=>{const [x,y]=prj(P[kp].ll);g+=`<circle class="mk" cx="${x}" cy="${y}" r="${(o?6:9)*mk}" fill="#f2c230" stroke="#2b2118" stroke-width="${1.5*mk}" style="animation-delay:${.35+i*.12}s"/>`;
+       if(!o)g+=`<circle class="mk" cx="${x}" cy="${y}" r="${16*mk}" fill="none" stroke="#f2c230" stroke-width="${1.5*mk}" opacity=".7" style="animation-delay:.55s"/>`;
+       if(!o||kp==="esper"||kp==="plaq"||kp==="nola")g+=`<text x="${x}" y="${y-(o?11:22)*mk}" text-anchor="middle" style="font:700 ${12*mk}px 'Libre Franklin',Arial,sans-serif;fill:#2b2118;stroke:#f3e8cc;stroke-width:${3.5*mk}px;paint-order:stroke">${esc(P[kp].n.split(",")[0].replace(" / Camp Shaw",""))}</text>`});
+     return g};
+   let ci=-1;
+   const sel=i=>{i=Math.max(0,Math.min(N-1,i));if(i===ci)return;ci=i;const st=STP[i],e=st.e,o=e&&e.id==="others";
+     cards.forEach(c=>c.classList.toggle("on",+c.dataset.s===i));
+     const c=cards[i];if(c)sc.scrollTo({left:c.offsetLeft-sc.clientWidth/2+c.offsetWidth/2,behavior:"smooth"});
+     prog.style.setProperty("--tp",(N>1?i/(N-1)*100:100)+"%");
+     det.classList.remove("in");void det.offsetWidth;det.classList.toggle("h",!e);
+     if(e){det.querySelector(".tl-ey").textContent=o?"1863 to 1865 · Louisiana and Texas":`${mo(e.date)} · ${P[e.place].n.split(",")[0].replace(" / Camp Shaw","")}`;
+       det.querySelector("h3").textContent=e.t;det.querySelector(".tl-sum").textContent=SHORT[e.id]||e.d.split("\n\n")[0];
+       det.querySelector(".tl-b.p").href="#event-"+e.id;det.querySelector("blockquote").textContent=`“${o?OQ:(e.quote?e.quote[0]:"")}”`;
+       const sv=det.querySelector("svg");sv.setAttribute("viewBox",VB.join(" "));sv.innerHTML=mapFor(e)}
+     else{det.querySelector(".tl-ey").textContent="The wider war";det.querySelector("h3").textContent=st.t;det.querySelector(".tl-big").textContent=fd(st.d)}
+     requestAnimationFrame(()=>det.classList.add("in"))};
+   const mob=matchMedia("(max-width:960px)"),STEP=()=>Math.max(260,innerHeight*.5);
+   const size=()=>{pin.style.height=mob.matches?"auto":((N-1)*STEP()+innerHeight)+"px";onS()};
+   const onS=()=>{if(mob.matches||!pin.offsetParent)return;const r=pin.getBoundingClientRect();sel(Math.round(Math.max(0,-r.top)/STEP()))};
+   const go=i=>{i=Math.max(0,Math.min(N-1,i));if(mob.matches)return sel(i);scrollTo({top:pin.getBoundingClientRect().top+scrollY+i*STEP()+1,behavior:"smooth"})};
+   cards.forEach(c=>c.addEventListener("click",()=>go(+c.dataset.s)));
+   vt.querySelectorAll("[data-d]").forEach(x=>x.addEventListener("click",()=>go(ci+ +x.dataset.d)));
+   addEventListener("scroll",onS,{passive:true});addEventListener("resize",size);addEventListener("load",size);addEventListener("hashchange",()=>setTimeout(size,0));mob.addEventListener?.("change",size);
+   sel(0);size();}
+  if(false){const SHORT={
+     rollcall:"On March 17, 1864, on Matagorda Island, Texas, almost no one answered the roll. The men believed answering meant accepting $7 a month instead of the $13 they had been promised, and the army treated their silence as defiance and court-martialed eight of them.",
+     mutiny:"Thirteen days later at Fort Esperanza, Lt. Charles H. Potter shot Corporal Charles Cooley in the back of the head, and a crowd of soldiers refused orders to return to their tents. The army called it a mutiny and court-martialed Cooley and five others.",
+     "camp-shaw":"On the night of May 6, 1864, soldiers slipped out of Camp Shaw near Plaquemine, Louisiana, and two Black sisters living nearby were forced from their home and sexually assaulted. Four men were convicted, but the verdict was thrown out because the prosecutor had never been sworn in.",
+     others:"Most men sent to Fort Jefferson were tried for the ordinary offenses of army life: falling asleep on guard, desertion, threatening an officer, and assault."};
+   const OQ="I went to New Orleans to have a time.";
+   let rail="",yr=0;
+   for(const it of items){const yy=+it.d.slice(0,4);if(yy!==yr){yr=yy;rail+=`<div class="tl-y">${yy}</div>`}
+     if(it.e){const e=it.e,o=e.id==="others",n=o?othMen().length:menOf(e.id).length;
+       rail+=`<button class="tl-c" data-i="${EV.indexOf(e)}"><span>${o?esc(e.when):mo(e.date)+(e.place?" · "+esc(P[e.place].n.split(",")[0]):"")} · ${nm(n)}</span><b>${esc(e.s)}</b><em>See the event →</em><i class="tl-dot"></i></button>`}
+     else rail+=`<div class="tl-h"><i></i><span>${fd(it.d)}</span>${esc(it.t)}</div>`}
+   $("vt").innerHTML=`<div class="tl"><div class="tl-rail"><button class="tl-nav" data-d="-1" aria-label="Previous event">‹</button><div class="tl-scroll"><div class="tl-track">${rail}</div></div><button class="tl-nav" data-d="1" aria-label="Next event">›</button></div>
+     <div class="tl-detail"><div><p class="tl-ey"></p><h3></h3><p class="tl-sum"></p><div class="tl-rule"></div><div class="tl-btns"><a class="tl-b p" href="#">Explore the event<span>→</span></a><button class="tl-b" data-d="1">Next event<span>→</span></button></div></div><div class="tl-map"><svg aria-hidden="true"></svg></div><div class="tl-q"><p class="lab">From the record</p><blockquote></blockquote></div></div></div>`;
+   const vt=$("vt"),det=vt.querySelector(".tl-detail"),cards=[...vt.querySelectorAll(".tl-c")],sc=vt.querySelector(".tl-scroll");
+   const a=prj([-98.4,31.4]),b=prj([-87.8,27.6]),VB=[a[0],a[1],b[0]-a[0],b[1]-a[1]],mk=VB[2]/430;
+   const mapFor=e=>{const o=e.id==="others",pls=o?["esper","plaq","parapet","dville","brashear"]:[e.place];
+     let g=baseA({k:mk*1.3});
+     pls.forEach((kp,i)=>{if(kp!=="nola")g+=`<path class="rt" d="${arc(prj(P.nola.ll),prj(P[kp].ll),.18)}" fill="none" stroke="#f2c230" stroke-width="${3*mk}" stroke-dasharray="${2*mk} ${7*mk}" stroke-linecap="round" style="animation-delay:${.3+i*.15}s;filter:drop-shadow(0 0 ${2*mk}px rgba(0,0,0,.5))"/>`});
+     const lab=(kp,t,dx,dy,anc)=>{const [x,y]=prj(P[kp].ll);return `<text x="${x+dx*mk}" y="${y+dy*mk}" text-anchor="${anc}" style="font:700 ${12*mk}px 'Libre Franklin',Arial,sans-serif;fill:#2b2118;stroke:#f3e8cc;stroke-width:${3.5*mk}px;paint-order:stroke">${esc(t)}</text>`};
+     const dot=(kp,r,f,dl)=>{const [x,y]=prj(P[kp].ll);return `<circle class="mk" cx="${x}" cy="${y}" r="${r*mk}" fill="${f}" stroke="#2b2118" stroke-width="${1.4*mk}" style="animation-delay:${dl}s"/>`};
+     g+=dot("nola",5,"#2b2118",.1)+lab("nola","New Orleans",9,16,"start");
+     pls.forEach((kp,i)=>{g+=dot(kp,o?6:8,"#f2c230",.5+i*.15);if(!o||kp==="esper"||kp==="plaq")g+=lab(kp,P[kp].n.split(",")[0].replace(" / Camp Shaw",""),0,o?-11:-14,"middle")});
+     {const [x,y]=prj([-92.4,30.95]);g+=`<text x="${x}" y="${y}" text-anchor="middle" style="font:700 ${15*mk}px 'Libre Caslon Text',Georgia,serif;letter-spacing:.35em;fill:rgba(43,33,24,.55)">LOUISIANA</text>`}
+     {const [x,y]=prj([-97.2,30.6]);g+=`<text x="${x}" y="${y}" text-anchor="middle" style="font:700 ${15*mk}px 'Libre Caslon Text',Georgia,serif;letter-spacing:.35em;fill:rgba(43,33,24,.55)">TEXAS</text>`}
+     {const [x,y]=prj([-90.6,28.2]);g+=`<text x="${x}" y="${y}" text-anchor="middle" style="font:italic 400 ${13*mk}px 'Libre Caslon Text',Georgia,serif;letter-spacing:.3em;fill:rgba(43,33,24,.5)">GULF OF MEXICO</text>`}
+     return g};
+   let ci=0;
+   const sel=i=>{ci=(i+EV.length)%EV.length;const e=EV[ci],o=e.id==="others";
+     cards.forEach(c=>c.classList.toggle("on",+c.dataset.i===ci));
+     const c=cards.find(c=>+c.dataset.i===ci);if(c)sc.scrollTo({left:c.offsetLeft-sc.clientWidth/2+c.offsetWidth/2,behavior:"smooth"});
+     det.classList.remove("in");void det.offsetWidth;
+     det.querySelector(".tl-ey").textContent=o?"1863 to 1865 · Louisiana and Texas":`${mo(e.date)} · ${P[e.place].n.split(",")[0].replace(" / Camp Shaw","")}`;
+     det.querySelector("h3").textContent=e.t;
+     det.querySelector(".tl-sum").textContent=SHORT[e.id]||e.d.split("\n\n")[0];
+     det.querySelector(".tl-b.p").href="#event-"+e.id;
+     det.querySelector("blockquote").textContent=`“${o?OQ:(e.quote?e.quote[0]:"")}”`;
+     const sv=det.querySelector("svg");sv.setAttribute("viewBox",VB.join(" "));sv.innerHTML=mapFor(e);
+     requestAnimationFrame(()=>det.classList.add("in"))};
+   cards.forEach(c=>c.addEventListener("click",()=>sel(+c.dataset.i)));
+   vt.querySelectorAll("[data-d]").forEach(x=>x.addEventListener("click",()=>sel(ci+ +x.dataset.d)));
+   sel(0);}
+  if(false){let h2="",y2=0;
+   for(const it of items){const yy=+it.d.slice(0,4);if(yy!==y2){y2=yy;h2+=`<div class="hy"><b>${yy}</b></div>`}
+     h2+=it.e?`<div class="hi up"><div class="hc">${ecard(it.e)}</div><i class="hs"></i><i class="hd"></i></div>`
+             :`<div class="hi dn"><i class="hd"></i><i class="hs"></i><div class="hc"><span class="dt">${fd(it.d)}</span>${esc(it.t)}</div></div>`}
+   $("vt").innerHTML=`<div class="ht"><div class="ht-view"><div class="ht-axis"><i></i></div><div class="ht-track">${h2}<div class="hend"></div></div></div></div>`;
+   const ht=document.querySelector("#vt .ht"),htr=ht.querySelector(".ht-track");let hdist=0;
+   const hmv=()=>{const r=ht.getBoundingClientRect(),p=hdist?Math.min(1,Math.max(0,-r.top/hdist)):0;htr.style.transform=`translate3d(${-p*hdist}px,0,0)`;ht.style.setProperty("--hp",p.toFixed(3))};
+   const hsz=()=>{hdist=Math.max(0,htr.scrollWidth-innerWidth);ht.style.height=(hdist+innerHeight)+"px";hmv()};
+   addEventListener("scroll",hmv,{passive:true});addEventListener("resize",hsz);addEventListener("load",hsz);addEventListener("hashchange",()=>setTimeout(hsz,0));hsz();
+   const nodes=ht.querySelectorAll(".hi,.hy");
+   if("IntersectionObserver" in window){const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io2.unobserve(x.target)}}),{rootMargin:"0px -12% 0px -12%"});nodes.forEach(n=>io2.observe(n))}
+   else nodes.forEach(n=>n.classList.add("in"));}
+  if(matchMedia("(prefers-reduced-motion:no-preference)").matches&&"IntersectionObserver" in window){
+    const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -10% 0px"});
+    document.querySelectorAll("#vt .vr.e").forEach(r=>{r.classList.add("rv");io.observe(r)})}
+  $("elist2").innerHTML=$("elist").innerHTML=EV.map(e=>ecard(e,true)).join("");const oth=E.find(e=>e.id==="other")||{};const _unused=`<a class="ecard" href="#event-other"><span>${nm(menOf("other").length)}</span><b>${esc(oth.t)}</b><p>${esc(oth.d)}</p><span class="go">See the cases →</span></a>`;
+}
+function showEvent(e0,sub){
+  const isO=e0.id==="others",e=isO?(SUB.find(x=>x.id===sub)||SUB[0]):e0;
+  const men=menOf(e.id);
+  $("ename").textContent=e0.t;
+  $("emeta").textContent=[e.when,e.place&&P[e.place].n].filter(Boolean).join(" \u00b7 ");
+  const sent=men.filter(s=>s.arrived).length;
+  if(isO)$("emeta").textContent=e0.when;
+  $("ebody").innerHTML=`${isO?`<p>${esc(OTH.d)}</p><div class="tabs" role="tablist">${SUB.map(g=>`<a role="tab" aria-selected="${g===e}" href="#event-others-${g.id}">${esc(subName(g))}</a>`).join("")}</div><h3 style="margin:0 0 14px">${esc(subName(e))}</h3>`:""}${e.d.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}${e.pg==="guess"?`<p class="pg">The location is a guess from the dates. Research needed.</p>`:""}
+    <dl class="facts"><div><dt>When</dt><dd>${esc(e.when)}</dd></div><div><dt>Where</dt><dd>${e.place?esc(P[e.place].n):"Various"}</dd></div><div><dt>Men charged</dt><dd>${men.length}</dd></div><div><dt>Reached Fort Jefferson</dt><dd>${sent} of ${men.length}</dd></div></dl>`;
+  const all=EV,i=Math.max(0,all.indexOf(e0)),pv=all[(i-1+all.length)%all.length],nx=all[(i+1)%all.length];
+  $("epn").innerHTML=`<a href="#event-${pv.id}">← ${esc(pv.s)}</a><a href="#event-${nx.id}">${esc(nx.s)} →</a>`;
+  $("equote").innerHTML=e.quote?`<q>${esc(e.quote[0])}</q><div class="who">${esc(e.quote[1])}</div>`:`<div class="qph">Space for a quote from this event</div>`;
+  $("emencount").textContent=`The men involved (${men.length})`;
+  $("emen").innerHTML=men.map(s=>`<a class="man" href="#soldier-${s.id}"><b>${esc(s.name)}</b><span>${esc(s.charge)}</span><span>${s.arrived?"At Fort Jefferson "+fd(s.arrived)+(s.released?" to "+fd(s.released):""):"Never recorded at Fort Jefferson"}</span></a>`).join("");
+}
+
+/* ---------- roster ---------- */
+E.forEach(e=>$("fev").insertAdjacentHTML("beforeend",`<option value="${e.id}">${esc(e.t)}</option>`));
+const born=s=>s.born?P[s.born].n:"Birthplace unknown";
+function roster(){
+  const q=$("q").value.trim().toLowerCase(),fe=$("fev").value,fp=$("fpost").value;
+  const list=S.filter(s=>(!fe||s.ev.includes(fe))&&(!fp||(s.post&&s.post.cat===fp))&&(!q||[s.name,s.aka,s.charge,born(s),s.job,s.post&&s.post.where].join(" ").toLowerCase().includes(q)));
+  $("rostercount").textContent=`${list.length} of ${S.length} men. Click a name for his journey, profile and court-martial notes.`;
+  $("grid").innerHTML=list.length?list.map((s,n)=>`<a class="card" style="--n:${Math.min(n,18)}" href="#soldier-${s.id}"><b>${esc(s.name)}</b>
+    ${s.born||s.job?`<div class="m">${esc([s.born&&P[s.born].n,s.job].filter(Boolean).join(" · "))}</div>`:""}
+    <div class="c">${esc(s.charge)}</div>${s.post?`<div class="c" style="color:var(--ink)">After release: ${esc(s.post.where)}${s.post.conf?` (${esc(s.post.conf.toLowerCase())})`:""}</div>`:""}</a>`).join("")
+    :`<div class="empty">No soldier matches. Try another name or clear the filters.</div>`}
+["q","fev","fpost"].forEach(id=>$(id).addEventListener("input",roster));roster();
+{const so=$("soldiers");if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){so.classList.add("in");io.disconnect()}},{threshold:.12});io.observe(so)}else so.classList.add("in")}
+
+/* ---------- soldier page ---------- */
+const pm=$("pmap");let cur=null,tab="prof";
+function drawPerson(){
+  if(!cur)return;const s=cur;
+  const keys=s.stops.map(x=>x[1]);
+  const pts=[...keys,"prov","fj"].map(kp=>prj(P[kp].ll));
+  let x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));
+  const pad=50;x0-=pad;x1+=pad;y0-=pad;y1+=pad;let w=x1-x0,h=y1-y0;const want=.85;
+  if(h/w>want){const nw=h/want;x0-=(nw-w)/2;w=nw}else{const nh=w*want;y0-=(nh-h)/2;h=nh}
+  pm.setAttribute("viewBox",`${x0} ${y0} ${w} ${h}`);
+  const k=w/Math.max(pm.clientWidth,1)*1.05,o={k};
+  let g=baseA(o),d="";
+  for(let i=0;i<keys.length-1;i++){if(keys[i]===keys[i+1])continue;
+    const isPost=s.stops[i+1][4];
+    const col=isPost?"#2f5d8a":keys[i+1]==="fj"?"#a3201b":i===0&&s.born?"#fff":"#f2c230";
+    const st=s.stops[i+1][3],dash=isPost||st!=="rec";
+    g+=`<path ${dash?"":`class="draw"`} d="${leg(keys[i],keys[i+1])}" fill="none" stroke="#2b2118" stroke-opacity=".55" stroke-width="${((isPost?2.5:3.5)+1.8)*k}" stroke-linecap="round" ${dash?`stroke-dasharray="${(st==="poss"?2:6)*k} ${5*k}"`:""} style="animation-delay:${i*.35}s"/>`;
+    g+=`<path ${dash?"":`class="draw"`} d="${leg(keys[i],keys[i+1])}" fill="none" stroke="${col}" stroke-width="${(isPost?2.5:3.5)*k}" stroke-linecap="round" ${dash?`stroke-dasharray="${(st==="poss"?2:6)*k} ${5*k}"`:""} style="animation-delay:${i*.35}s"/>`}
+  const seen={};
+  keys.forEach((kp,i)=>{(seen[kp]=seen[kp]||[]).push(i+1)});
+  const boxes=[],txt=[];
+  for(const [kp,ns] of Object.entries(seen)){const ll=P[kp].ll;g+=dot(ll,kp==="fj"?8:6,kp==="fj"?"var(--brick)":"var(--ink)",o);
+    const [x,y]=prj(ll);const t=ns.join(", ")+" "+P[kp].n.split(",")[0].replace(/[\u201c\u201d]/g,"");
+    const bw=t.length*7.4*k,bh=16*k;const right=x<x0+w*.62;
+    const cands=[];for(const dy of [0,18,-18,36,-36,54,-54,72])for(const r of [right,!right])cands.push([r,dy*k]);
+    let pick=cands[0];
+    for(const c of cands){const bx=c[0]?x+11*k:x-11*k-bw,by=y+c[1]-bh/2;
+      if(!boxes.some(b=>bx<b[0]+b[2]&&bx+bw>b[0]&&by<b[1]+b[3]&&by+bh>b[1])){pick=c;break}}
+    const bx=pick[0]?x+11*k:x-11*k-bw;boxes.push([bx,y+pick[1]-bh/2,bw,bh]);
+    if(pick[1])txt.push(`<line x1="${x}" y1="${y}" x2="${pick[0]?bx:bx+bw}" y2="${y+pick[1]}" stroke="var(--mut)" stroke-width="${k}"/>`);
+    txt.push(`<text x="${pick[0]?x+11*k:x-11*k}" y="${y+pick[1]+4.5*k}" font-size="${13*k}" text-anchor="${pick[0]?"start":"end"}" style="stroke-width:${4*k}px"><tspan font-weight="800">${ns.join(", ")}</tspan> ${esc(P[kp].n.split(",")[0].replace(/[\u201c\u201d]/g,""))}</text>`)}
+  g+=txt.join("");
+  pm.innerHTML=g;animate(pm,cur.id)}
+const roP=new ResizeObserver(drawPerson);roP.observe(pm);
+const CMIMG=window.CMIMG2||{};
+const CMIMG_PREV={
+ "lane-john-b":[["img/cm/lane-1.jpg","From Cpl. John B. Lane’s statement at his court-martial, 8 April 1864 (LL-1830, PDF pp. 79–80): “…and our names called, the impression seemed to be that we were going to be mustered into a contraband Regiment at 7. Dollars a month, while we had been promised 13. Dollars when we enlisted in Rhode Island.”"]],
+ "kelley-george":[["img/cm/kelley-1.jpg","From witness testimony at the court-martial of Pvt. George Kelley (NN-1688): “He with his comrades were acting mutinous, he said he had been shot once (at the same time pulling up his shirt and showing a scar) and he would be shot again before he would stand it.”"]],
+ "hasbrook-peter-p":[["img/cm/hasbrook-1.jpg","From Pvt. Peter P. Hasbrook’s statement at his court-martial (LL-1891, PDF p. 6): “I would state to the court, that it had been raining all that day and I caught a severe cold with pains all over my body and sat down on the parapet to rest, and unintentionaly fell asleep.”"]],
+ "douglass-samuel-a-d":[["img/cm/douglass-1.jpg","From witness testimony at the court-martial of Pvt. Samuel A. D. Douglass (LL-1891): “I saw him come there in a threatening attitude with his fist doubled up shaking it, and he went up to Capt. Fry and said, Capt. Fry if you dont take Lieut. Potter off the Island to-night, by God he will go off a corpse. He repeated that several times.”"]],
+ "graham-mellville":[["img/cm/graham-1.jpg","From the handwritten defense of Sgt. Melville Graham at his court-martial (LL-1815): “…such Courts Martial Shall be Composed Entirely of Militia Officers and By Way of Conclusion I futher Say that I have not Received any Pay From the United States.”"]],
+ "hicks-joseph":[["img/cm/hicks-1.jpg","From the record of Pvt. Joseph Hicks’s court-martial (LL-1830): “My reason for not answering to my name at this inspection, was because I did not hear the Sergeant or anybody else answer I did not know what the names were called for. When it was explained by the Captain I answered with the rest.”"]],
+ "jenkins-john-a":[["img/cm/jenkins-1.jpg","From the record of Sgt. John A. Jenkins’s court-martial (LL-1815): “I am not a United States Soldier. My enlistment was false. I never recieved any pay and therefore I claim I cannot be tried by A Court Martial.”"]]};
+const cmImgs=s=>{const im=CMIMG[s.id];if(im)return `<div class="cmimgs">${im.map(([src,cap])=>`<figure class="cmimg"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(cap)}" loading="lazy"></a><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>`;
+  return `<div class="cmnone"><span>Court-martial record</span>We currently don’t have the court-martial record for this soldier.</div>`};
+function body(){
+  const s=cur;["prof","cm","jr"].forEach(t=>$("t-"+t).setAttribute("aria-selected",t===tab));
+  let h="";
+  if(tab==="prof"){
+    const rows=[["Name",s.name],["Company",s.co],["Born",s.born?P[s.born].n:"Research needed"],["Age at enlistment",s.age],["Occupation before the army",s.job||"Research needed"],["Charge",s.charge],["Sentence",s.sentence||"Not recorded in the sheet"],["Date of trial",s.trial&&fd(s.trial)],["Order of trial",s.order],["Arrived at Fort Jefferson",s.arrived?fd(s.arrived):"No evidence"],["Released",s.released?fd(s.released):"NA"],["Court-martial file",s.file],["After the war",s.after]];
+    h=`<table><tbody>${rows.filter(r=>r[1]!==""&&r[1]!=null).map(([a,b])=>`<tr><th>${a}</th><td>${esc(b)}</td></tr>`).join("")}</tbody></table>`}
+  else if(tab==="cm"){
+    h=cmImgs(s)+(s.cmnote?`<p style="margin:0 0 24px;font-size:16px;color:rgba(255,255,255,.8)">${esc(s.cmnote)}</p>`:"")+s.quotes.map(([q,c])=>`<blockquote>“${esc(q)}”<cite>${esc(c)}</cite></blockquote>`).join("");
+    if(s.quotes.length&&(s.qnote||s.sheet==="cm"))void `<p class="note">${esc(s.qnote||"Quotes from the court-martial file"+(s.file?" ("+s.file.toUpperCase()+")":"")+", spelled as the clerk wrote them. Page numbers are PDF pages of the photographed file.")}</p>`;
+    else void `<p class="note">Quotes from service-record notes (FamilySearch). The full court-martial file has not been obtained yet.</p>`;
+    h+=`<table><tbody><tr><th>Charge</th><td>${esc(s.charge)}</td></tr><tr><th>Sentence</th><td>${esc(s.sentence||"Not recorded")}</td></tr></tbody></table>`}
+  else{
+    h=`<ol class="j">${s.stops.map(([d,kp,t,st])=>`<li class="${kp==="fj"?"fj":""}"><div><div class="jd">${fd(d,st==="guess")} ${badge(st)}</div><div class="jp">${esc(P[kp].n)}</div><div>${esc(t)}</div></div></li>`).join("")}</ol><p class="note">After the war: ${esc(s.after)}</p>`}
+  if(NOREC[s.id]){
+    if(tab==="prof")h=h.replace(/<tr><th>(Sentence|After the war)<\/th><td>[\s\S]*?<\/td><\/tr>/g,"");
+    else if(tab==="cm")h=`<div class="cmnone"><span>Court-martial record</span>We currently don’t have the court-martial record for this soldier.</div>`;
+    else h=h.replace(/<p class="note">After the war:[\s\S]*?<\/p>/,"")}
+  $("pquote").style.display=NOREC[s.id]?"none":"";
+  $("tabbody").innerHTML=h.replace(/[Rr]esearch needed/g,"NA").replace(/\s*\[\d+:\d+:[^\]]*\]/g,"").replace(/\s*\(Find a Grave \d+\)/g,"").replace(/;\s*Find a Grave \d+/g,"").replace(/,?\s*Find a Grave \d+/g,"")}
+const NOREC={"allen-edward":1};
+["prof","cm","jr"].forEach(t=>$("t-"+t).addEventListener("click",()=>{tab=t;body()}));
+document.querySelector(".tabs").addEventListener("keydown",e=>{const o=["prof","cm","jr"];const i=o.indexOf(tab);
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){tab=o[(i+(e.key==="ArrowRight"?1:2))%3];body();$("t-"+tab).focus()}});
+let view=null,lastEv=null;
+const jump=()=>window.scrollTo({top:0,behavior:"instant"});
+function show(){
+  const hsh=location.hash;
+  const m=hsh.match(/^#soldier-(.+)$/);const s=m&&S.find(x=>x.id===m[1]);
+  const mO=hsh.match(/^#event-others(?:-(.+))?$/);
+  const me=hsh.match(/^#event-(.+)$/);const ev=mO?OTH:me&&E.find(x=>x.id===me[1]);
+  const isList=hsh==="#events";
+  document.body.classList.toggle("p",!!s);document.body.classList.toggle("v",!!ev);document.body.classList.toggle("e",isList);
+  const nv=s?"p":ev?"v":isList?"e":"home",moved=nv!==view;view=nv;
+  if(ev){cur=null;showEvent(ev,mO&&mO[1]);if(moved||lastEv!==ev.id)jump();lastEv=ev.id;return}
+  lastEv=null;
+  if(isList){cur=null;jump();return}
+  if(!s){cur=null;const el=hsh&&document.getElementById(hsh.slice(1));if(el)el.scrollIntoView({behavior:moved?"instant":"smooth"});else if(moved)jump();return}
+  cur=s;tab="prof";
+  $("pname").textContent=s.name;
+  const PQ={"lane-john-b":["I then said if we are to be shot by our own officers, I am willing to die now.","Cpl. John B. Lane, statement at his court-martial, 8 April 1864 (LL-1830, PDF p. 80)"]};
+  const pq=PQ[s.id]||s.quotes[0];
+  $("pquote").innerHTML=pq?`<q>${esc(pq[0])}</q><div class="who">${esc(pq[1])}</div>`:"";
+  $("pmeta").textContent=[s.co&&"Company "+s.co,s.regt].filter(Boolean).join(" · ");
+  const i=S.indexOf(s),pv=S[(i-1+S.length)%S.length],nx=S[(i+1)%S.length];
+  $("pn").innerHTML=`<a href="#soldier-${pv.id}">← ${esc(pv.name)}</a><a href="#soldier-${nx.id}">${esc(nx.name)} →</a>`;
+  body();drawPerson();jump()}
+addEventListener("hashchange",show);show();
+}
+</script>
+</body>
+</html>
